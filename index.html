@@ -8,30 +8,34 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap');body{font-family:system-ui;background:linear-gradient(180deg,#0f2626 0%,#0a1515 100%);color:#fff;font-size:16px;padding:12px;min-height:100vh}
-h1{font-family:'Black Ops One',sans-serif;font-size:24px;letter-spacing:1px;margin-bottom:4px}
-.updated{font-size:12px;color:#8af;margin-bottom:10px}
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Share+Tech+Mono&display=swap');body{font-family:system-ui;background:linear-gradient(180deg,#0f2626 0%,#0a1515 100%);color:#fff;font-size:16px;padding:12px;min-height:100vh;position:relative}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:9999;opacity:0.4}
+h1{font-family:'Black Ops One',sans-serif;font-size:24px;letter-spacing:1px;margin-bottom:4px;color:#00e5ff;text-shadow:0 0 12px rgba(0,229,255,0.4),0 0 40px rgba(0,229,255,0.15)}
+.updated{font-size:12px;color:#00e5ff;margin-bottom:10px}
 .btnRow{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
-.btn{background:#1a2a2a;color:#8fe;border:1px solid #3a4a4a;border-radius:6px;padding:8px 14px;font-size:14px;cursor:pointer}
+.btn{background:#1a2a2a;color:#00e5ff;border:none;border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);padding:8px 14px;font-size:14px;cursor:pointer;filter:drop-shadow(0 0 4px rgba(0,229,255,0.15))}
 .btn:active{background:#2a3a3a}
-.btn.active{background:#2a3a3a;color:#fff;border-color:#4a5a5a}
-.seasonSel{background:#1a2a2a;color:#fff;border:1px solid #2a3a3a;border-radius:6px;padding:8px 12px;font-size:14px}
+.btn.active{background:#2a3a3a;color:#fff}
+.seasonSel{background:#1a2a2a;color:#fff;border:1px solid rgba(0,229,255,0.15);border-radius:4px;padding:8px 12px;font-size:14px}
 .tabs{display:flex;gap:4px;margin-bottom:12px;overflow-x:auto;padding-bottom:4px}
-.tab{background:#1a2a2a;color:#888;border:1px solid #2a3a3a;border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
-.tab.active{background:#2a3a3a;color:#fff;border-color:#4a5a5a}
+.tab{background:#1a2a2a;color:#888;border:none;border-radius:0;clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tab.active{background:#2a3a3a;color:#00e5ff}
 .tableWrap{-webkit-overflow-scrolling:touch}
 @media(max-width:768px){.tableWrap{overflow-x:auto}}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{color:#8fe;text-align:left;padding:8px 6px;border-bottom:1px solid #2a3a3a;position:sticky;top:0;background:#0a1a1a;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;cursor:pointer;user-select:none;white-space:nowrap}
+th{color:#00e5ff;text-shadow:0 0 8px rgba(0,229,255,0.2);text-align:left;padding:8px 6px;border-bottom:1px solid rgba(0,229,255,0.15);position:sticky;top:0;background:#0a1a1a;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;cursor:pointer;user-select:none;white-space:nowrap}
 th .arrow{font-size:10px;margin-left:2px}
-td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,0.05)}
+td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:'Share Tech Mono',monospace;font-size:13px}
+td.pName,td.pPos,td.pTeam{font-family:system-ui}
 tr:nth-child(even){background:rgba(255,255,255,0.03)}
+tr:hover{background:rgba(0,229,255,0.04)}
 tr.myPlayer{background:rgba(100,150,255,0.08)}
 tr.myPlayer:nth-child(even){background:rgba(100,150,255,0.10)}
 tr.myPlayer td:first-child{border-left:3px solid #6af}
 .pName{font-weight:600;white-space:nowrap}
 .pName span{color:#fff;cursor:pointer;display:inline-block;min-height:24px;touch-action:manipulation;-webkit-tap-highlight-color:rgba(100,150,255,0.3)}
-.pName span:active{color:#8af}
+.pName span:active{color:#00e5ff}
 .pTeam{color:#888;font-size:12px}
 .pPos{font-size:11px;font-weight:700}
 .proj{color:#4f4}
@@ -43,13 +47,13 @@ tr.myPlayer td:first-child{border-left:3px solid #6af}
 .wxCol{min-width:50px;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .trendCol{white-space:nowrap}
 .olCol{white-space:nowrap;font-weight:600}
-.searchBar{width:100%;background:#1a2a2a;border:1px solid #2a3a3a;border-radius:6px;padding:10px 14px;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box}
+.searchBar{width:100%;background:#1a2a2a;border:1px solid rgba(0,229,255,0.15);border-radius:4px;padding:10px 14px;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box;box-shadow:0 0 8px rgba(0,229,255,0.05)}
 .searchBar::placeholder{color:#556}
 .modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:100;align-items:center;justify-content:center;padding:20px}
 .modal.show{display:flex}
-.modalBox{background:#1a2030;border:1px solid #334;border-radius:12px;padding:20px;width:100%;max-width:420px;max-height:85vh;overflow-y:auto}
+.modalBox{background:#1a2a2a;border:1px solid rgba(0,229,255,0.15);border-radius:8px;padding:20px;width:100%;max-width:420px;max-height:85vh;overflow-y:auto;box-shadow:0 0 20px rgba(0,229,255,0.05)}
 .modalBox h2{font-size:18px;margin-bottom:12px}
-.modalBox h3{font-size:14px;color:#8af;margin:16px 0 8px;text-transform:uppercase;letter-spacing:0.5px}
+.modalBox h3{font-size:14px;color:#00e5ff;margin:16px 0 8px;text-transform:uppercase;letter-spacing:0.5px}
 .modalBox label{display:block;font-size:13px;color:#888;margin:8px 0 4px}
 .modalBox select,.modalBox input{width:100%;background:#0a1a1a;border:1px solid #334;border-radius:6px;padding:8px 10px;color:#fff;font-size:14px;box-sizing:border-box}
 .scoreRow{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
@@ -80,14 +84,14 @@ tr.myPlayer td:first-child{border-left:3px solid #6af}
 .ret{border-left:4px solid #88f}
 .canopy{border-left:4px solid #aa8}
 .legend{font-size:11px;color:#666;margin-top:6px;text-align:center}
-.colLegend{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 16px;margin-bottom:10px;font-size:11px;color:#888;padding:8px 10px;background:rgba(255,255,255,0.02);border:1px solid #223;border-radius:6px}
+.colLegend{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 16px;margin-bottom:10px;font-size:11px;color:#888;padding:8px 10px;background:rgba(0,229,255,0.02);border:1px solid rgba(0,229,255,0.1);border-radius:6px}
 .colLegend span{white-space:nowrap}
-.colLegend b{color:#8af;font-weight:600;margin-right:2px}
+.colLegend b{color:#00e5ff;font-weight:600;margin-right:2px}
 .pmRow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #223;font-size:14px}
 .pmRow .pmLabel{color:#888}
 .pmRow .pmVal{font-weight:600}
 .pmSec{margin-top:16px;padding-top:12px;border-top:1px solid #334}
-.pmSec h4{font-size:13px;color:#8af;margin:0 0 8px;text-transform:uppercase;letter-spacing:0.5px}
+.pmSec h4{font-size:13px;color:#00e5ff;margin:0 0 8px;text-transform:uppercase;letter-spacing:0.5px}
 .wxDetail{background:rgba(255,100,100,0.08);border:1px solid rgba(255,100,100,0.2);border-radius:8px;padding:10px;margin:8px 0;font-size:13px;display:flex;align-items:center}
 .wxDetail .wxContent{flex:1}
 .wxDetail .wxIcon{font-size:36px;margin-left:10px;flex-shrink:0}
@@ -111,7 +115,7 @@ tr:nth-child(even) td.sticky0,tr:nth-child(even) td.sticky1,tr:nth-child(even) t
 .pickCol{color:#ffd54f;font-weight:600;white-space:nowrap}
 .sellCol{white-space:nowrap}
 .multiTrendCol{white-space:nowrap;font-size:11px}
-.injCol{color:#aaa;font-weight:600;white-space:nowrap}.adpCol{color:#8af;font-weight:600;white-space:nowrap}
+.injCol{color:#aaa;font-weight:600;white-space:nowrap}.adpCol{color:#00e5ff;font-weight:600;white-space:nowrap}
 .valCol{color:#f8f;font-weight:600;white-space:nowrap}
 .capBarWrap{margin:10px 0;padding:8px;background:#0a1a1a;border-radius:6px;border:1px solid #334}
 .capBarOuter{height:18px;background:#223;border-radius:4px;overflow:hidden;position:relative}
