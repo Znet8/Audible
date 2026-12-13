@@ -1,6 +1,6 @@
 # AudibleFF
 
-Weather-adjusted fantasy football projections.
+Weather-adjusted fantasy football projections and more.
 
 ## What it does
 
