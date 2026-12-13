@@ -79,9 +79,9 @@ tr.myPlayer td:first-child{border-left:3px solid #6af}
 .ret{border-left:4px solid #88f}
 .canopy{border-left:4px solid #aa8}
 .legend{font-size:11px;color:#666;margin-top:6px;text-align:center}
-.colLegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px;font-size:11px;color:#888;padding:0 4px}
+.colLegend{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 16px;margin-bottom:10px;font-size:11px;color:#888;padding:8px 10px;background:rgba(255,255,255,0.02);border:1px solid #223;border-radius:6px}
 .colLegend span{white-space:nowrap}
-.colLegend b{color:#8af;font-weight:600}
+.colLegend b{color:#8af;font-weight:600;margin-right:2px}
 .pmRow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #223;font-size:14px}
 .pmRow .pmLabel{color:#888}
 .pmRow .pmVal{font-weight:600}
@@ -142,10 +142,13 @@ tr:nth-child(even) td.sticky0,tr:nth-child(even) td.sticky1,tr:nth-child(even) t
 <span><b>Total</b> = season total pts so far</span>
 <span><b>vs %</b> = actual pace vs season projection</span>
 <span><b>S Proj</b> = full season projected total</span>
-<span><b>ADP</b> = where projected to be drafted (round.pick)</span>
-<span><b>Val</b> = where should've been drafted based on actual pts</span>
-<span><b>Eff</b> = season pts ÷ salary</span>
-<span><b>$/Pick</b> = season pts ÷ pick #</span>
+<span><b>Inj</b> = injury prone (wks Out 2024+ + age risk)</span>
+<span><b>ADP</b> = projected draft slot (round.pick)</span>
+<span><b>Val</b> = where should've been drafted (actual pts)</span>
+<span><b>Eff</b> = VORP/wk ÷ salary, adj for injury + age</span>
+<span><b>FPOE</b> = pts over expected per touch, adj for injury + age</span>
+<span><b>$/Pick</b> = VORP/wk ÷ pick^0.7, adj for injury + age</span>
+<span><b>Sell?</b> = age + decline signal</span>
 </div>
 <div class="tableWrap" id="tableWrap"><div class="loading">Loading...</div></div>
 <div id="myGames"></div>
