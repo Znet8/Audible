@@ -43,7 +43,7 @@ tr.myPlayer td:first-child{border-left:3px solid #6af}
 .wxCol{min-width:50px;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .trendCol{white-space:nowrap}
 .olCol{white-space:nowrap;font-weight:600}
-.searchBar{width:100%;background:#1a2030;border:1px solid #334;border-radius:6px;padding:10px 14px;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box}
+.searchBar{width:100%;background:#1a2a2a;border:1px solid #2a3a3a;border-radius:6px;padding:10px 14px;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box}
 .searchBar::placeholder{color:#556}
 .modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:100;align-items:center;justify-content:center;padding:20px}
 .modal.show{display:flex}
@@ -134,7 +134,7 @@ tr:nth-child(even) td.sticky0,tr:nth-child(even) td.sticky1,tr:nth-child(even) t
 <select class="seasonSel" id="seasonSel" onchange="changeSeason()"></select>
 <select class="seasonSel" id="weekSel" onchange="loadAll()"></select> 
 </div>
-<input class="searchBar" id="search" placeholder="Search players..." oninput="renderTable()">
+<input class="searchBar" id="search" placeholder="Search players..." oninput="renderTable()" autocomplete="off">
 <div class="tabs" id="tabs"></div>
 <div class="colLegend">
 <span><b>Wk Proj</b> = this week's projected pts</span>
