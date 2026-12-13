@@ -9,12 +9,12 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Share+Tech+Mono&display=swap');body{font-family:system-ui;background:linear-gradient(180deg,#0f2626 0%,#0a1515 100%);color:#fff;font-size:16px;padding:12px;min-height:100vh;position:relative}
-body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+body::before{display:none}
 body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:9999;opacity:0.4}
 h1{font-family:'Black Ops One',sans-serif;font-size:24px;letter-spacing:1px;margin-bottom:4px;color:#00e5ff;text-shadow:0 0 12px rgba(0,229,255,0.4),0 0 40px rgba(0,229,255,0.15)}
 .updated{font-size:12px;color:#00e5ff;margin-bottom:10px}
 .btnRow{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
-.btn{background:#1a2a2a;color:#00e5ff;border:none;border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);padding:8px 14px;font-size:14px;cursor:pointer;filter:drop-shadow(0 0 4px rgba(0,229,255,0.15))}
+.btn{background:#1a2a2a;color:#00e5ff;border:1px solid rgba(0,229,255,0.4);border-radius:2px 8px 2px 8px;padding:8px 14px;font-size:14px;cursor:pointer;box-shadow:0 0 8px rgba(0,229,255,0.15),inset 0 0 6px rgba(0,229,255,0.05)}
 .btn:active{background:#2a3a3a}
 .btn.active{background:#2a3a3a;color:#fff}
 .seasonSel{background:#1a2a2a;color:#fff;border:1px solid rgba(0,229,255,0.15);border-radius:4px;padding:8px 12px;font-size:14px}
@@ -26,8 +26,7 @@ h1{font-family:'Black Ops One',sans-serif;font-size:24px;letter-spacing:1px;marg
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{color:#00e5ff;text-shadow:0 0 8px rgba(0,229,255,0.2);text-align:left;padding:8px 6px;border-bottom:1px solid rgba(0,229,255,0.15);position:sticky;top:0;background:#0a1a1a;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;cursor:pointer;user-select:none;white-space:nowrap}
 th .arrow{font-size:10px;margin-left:2px}
-td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:'Share Tech Mono',monospace;font-size:13px}
-td.pName,td.pPos,td.pTeam{font-family:system-ui}
+td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,0.05)}
 tr:nth-child(even){background:rgba(255,255,255,0.03)}
 tr:hover{background:rgba(0,229,255,0.04)}
 tr.myPlayer{background:rgba(100,150,255,0.08)}
