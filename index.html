@@ -226,7 +226,8 @@ tr:nth-child(even) td.sticky0,tr:nth-child(even) td.sticky1,tr:nth-child(even) t
 <div class="modal" id="rosterModal"><div class="modalBox">
 <button class="closeBtn" onclick="hideModals()">×</button>
 <h2>👥 My Roster</h2>
-<div id="teamNameDisplay" style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span id="teamNameText" style="font-size:14px;font-weight:600;color:#00e5ff;flex:1"></span><button class="btn" style="padding:4px 10px;font-size:11px" id="teamNameEditBtn" onclick="editTeamName()">Edit</button></div>document.getElementById("teamNameInputWrap").style.display="none";document.getElementById("teamNameDisplay").style.display="flex";
+<div id="teamNameDisplay" style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span id="teamNameText" style="font-size:14px;font-weight:600;color:#00e5ff;flex:1"></span><button class="btn" style="padding:4px 10px;font-size:11px" id="teamNameEditBtn" onclick="editTeamName()">Edit</button></div>
+<div style="display:none" id="teamNameInputWrap"><div style="display:flex;gap:8px"><input id="rosterTeamName" type="text" placeholder="Team name..." style="flex:1;background:#0a1a1a;border:1px solid rgba(0,229,255,0.3);border-radius:6px;padding:10px 12px;color:#fff;font-size:14px;box-sizing:border-box" onkeydown="if(event.key==='Enter')saveTeamNameFromRoster()"><button class="btn" style="padding:8px 14px;font-size:12px" onclick="saveTeamNameFromRoster()">Save</button></div></div>
 <input id="rosterInput" placeholder="Type player name..." oninput="rosterAutocomplete()" autocomplete="off">
 <div id="rosterSuggest" style="font-size:13px;color:#8af;margin-top:4px"></div>
 <div id="capBarContainer"></div>
