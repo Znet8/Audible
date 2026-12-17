@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Audible</title>
+    <title>AudibleFF - Advanced Fantasy Football</title>
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" href="./icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./icon-192.png">
@@ -4729,6 +4729,42 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
                 if (ht) ht.textContent = tn;
             }
         })();
+        var WORKER_URL = "https://young-math-9c0f.zavyz.workers.dev/";
+
+        function submitSupport() {
+            var type = document.getElementById("supportType").value;
+            var title = document.getElementById("supportTitle").value.trim();
+            var desc = document.getElementById("supportDesc").value.trim();
+            var status = document.getElementById("supportStatus");
+            if (!title || !desc) {
+                status.textContent = "Fill in all fields";
+                status.style.color = "#f44";
+                return;
+            }
+            status.textContent = "Sending...";
+            status.style.color = "#fc3";
+            fetch(WORKER_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ type: type, title: title, description: desc })
+            }).then(function(r) {
+                return r.json();
+            }).then(function(d) {
+                if (d.ok) {
+                    status.textContent = "✓ Submitted";
+                    status.style.color = "#4f4";
+                    document.getElementById("supportTitle").value = "";
+                    document.getElementById("supportDesc").value = "";
+                } else {
+                    status.textContent = "Error – try again";
+                    status.style.color = "#f44";
+                }
+            }).catch(function() {
+                status.textContent = "Network error";
+                status.style.color = "#f44";
+            });
+        }
+
         function toggleBurger() {
             var p = document.getElementById("burgerPanel");
             p.classList.toggle("show");
