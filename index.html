@@ -2397,6 +2397,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             );
 
             var weeklyScores = results.map(function(r) { return extractScores(r); });
+    if (Object.keys(weeklyScores[0]).length === 0) return {};
 
             var weekly = {};
             var allPids = new Set();
