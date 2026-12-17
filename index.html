@@ -4503,6 +4503,20 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
         });
         async function lightRefresh() {
             try {
+                var now = Date.now();
+                var threeHrs = 3 * 60 * 60 * 1000;
+                var anyLive = state.games.some(function(g) {
+                    if (now < g.date.getTime() || now > g.date.getTime() + threeHrs) return false;
+                    return state.roster.some(function(name) {
+                        var pid = Object.keys(state.players).find(function(p) {
+                            var pl = state.players[p];
+                            return pl && pl.active && (pl.first_name + " " + pl.last_name) === name;
+                        });
+                        if (!pid) return false;
+                        return state.players[pid].team === g.home || state.players[pid].team === g.away;
+                    });
+                });
+                if (!anyLive) return;
                 var cur = await getCurrentWeekAndSeason();
                 var season = cur.season;
                 var weekSel2 = document.getElementById("weekSel");
