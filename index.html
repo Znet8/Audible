@@ -967,8 +967,9 @@
                     <option value="2029">2029</option>
                     <option value="2030">2030</option>
                 </select>
-                <label>Salary Cap ($)</label>
-                <input type="number" id="salaryCap" min="100" max="10000" step="1" onchange="saveSettings()">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="salaryEnabled" style="width:auto" onchange="document.getElementById('salaryCapWrap').style.display=this.checked?'block':'none';if(this.checked&&document.getElementById('salaryCap').value==='')document.getElementById('salaryCap').value='200';saveSettings()"> Use Salary Cap</label>
+                <div id="salaryCapWrap" style="display:none"><label>Salary Cap ($)</label>
+                <input type="number" id="salaryCap" min="100" max="10000" step="1" onchange="saveSettings()"></div>
             </div>
             <h3>Lineup</h3>
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
@@ -1425,6 +1426,7 @@
             teamPassDefRank: {},
             modalPid: null,
             dynasty: localStorage.getItem("ffDynasty") === "1",
+salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             leagueStartYear: parseInt(localStorage.getItem("ffLeagueStartYear") || "2024"),
             salaryCap: parseFloat(localStorage.getItem("ffSalaryCap") || "200"),
             rookieFlag: localStorage.getItem("ffRookieFlag") === "1",
@@ -3577,6 +3579,8 @@
             document.getElementById("rookieFlag").checked = state.rookieFlag;
             document.getElementById("dynastyMode").checked = state.dynasty;
             document.getElementById("dynastyOpts").style.display = state.dynasty ? "block" : "none";
+document.getElementById("salaryEnabled").checked = state.salaryEnabled;
+document.getElementById("salaryCapWrap").style.display = state.salaryEnabled ? "block" : "none";
             document.getElementById("leagueStartYear").value = String(state.leagueStartYear);
             document.getElementById("salaryCap").value = state.salaryCap;
             document.getElementById("multiTrend").checked = state.multiTrend;
@@ -3627,6 +3631,7 @@ document.getElementById("wildcardWrap").style.display = state.superflex === "yes
             };
             state.rookieFlag = document.getElementById("rookieFlag").checked;
             state.dynasty = document.getElementById("dynastyMode").checked;
+state.salaryEnabled = document.getElementById("salaryEnabled").checked;
             document.getElementById("dynastyOpts").style.display = state.dynasty ? "block" : "none";
             state.leagueStartYear = parseInt(document.getElementById("leagueStartYear").value) || 2024;
             state.salaryCap = parseFloat(document.getElementById("salaryCap").value) || 200;
@@ -3650,6 +3655,7 @@ document.getElementById("wildcardWrap").style.display = state.superflex === "yes
             localStorage.setItem("ffScore", JSON.stringify(state.score));
             localStorage.setItem("ffRookieFlag", state.rookieFlag ? "1" : "0");
             localStorage.setItem("ffDynasty", state.dynasty ? "1" : "0");
+localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
             localStorage.setItem("ffLeagueStartYear", String(state.leagueStartYear));
             localStorage.setItem("ffSalaryCap", String(state.salaryCap));
             localStorage.setItem("ffMultiTrend", state.multiTrend ? "1" : "0");
