@@ -2412,7 +2412,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     }
                 }
                 if (found.length === 2) {
-                    weekly[pid] = { prev: found[0], curr: found[1], isCurrent: weeklyScores[0][pid] !== undefined && weeklyScores[0][pid] > 0 };
+                    weekly[pid] = { prev: found[1], curr: found[0], isCurrent: weeklyScores[0][pid] !== undefined && weeklyScores[0][pid] > 0 };
                 }
             });
 
