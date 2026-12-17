@@ -2363,8 +2363,6 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
         }
         async function fetchRecentWeeks(season, week) {
             if (week < 2) return {};
-            var w1 = week;
-            var w2 = week - 1;
 
             function extractScores(data) {
                 var scores = {};
@@ -2383,21 +2381,43 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 }
                 return scores;
             }
-            var results = await Promise.all([fetchWithTimeout("https://api.sleeper.app/stats/nfl/" + season + "/" + w1 + "?season_type=regular", 15000).then(function(r) {
-                return r.json();
-            }).catch(function() {
-                return [];
-            }), fetchWithTimeout("https://api.sleeper.app/stats/nfl/" + season + "/" + w2 + "?season_type=regular", 15000).then(function(r) {
-                return r.json();
-            }).catch(function() {
-                return [];
-            })]);
-            var s1 = extractScores(results[0]);
-            var s2 = extractScores(results[1]);
+
+            var weeksToCheck = [];
+            for (var w = week; w >= Math.max(1, week - 3); w--) {
+                weeksToCheck.push(w);
+            }
+
+            var results = await Promise.all(
+                weeksToCheck.map(function(w) {
+                    return fetchWithTimeout(
+                        "https://api.sleeper.app/stats/nfl/" + season + "/" + w + "?season_type=regular",
+                        15000
+                    ).then(function(r) { return r.json(); }).catch(function() { return []; });
+                })
+            );
+
+            var weeklyScores = results.map(function(r) { return extractScores(r); });
+
             var weekly = {};
-            Object.keys(s1).forEach(function(pid) {
-                if (s2[pid] !== undefined) {
-                    weekly[pid] = {
+            var allPids = new Set();
+            weeklyScores.forEach(function(ws) {
+                Object.keys(ws).forEach(function(pid) { allPids.add(pid); });
+            });
+
+            allPids.forEach(function(pid) {
+                var found = [];
+                for (var i = 0; i < weeklyScores.length && found.length < 2; i++) {
+                    if (weeklyScores[i][pid] !== undefined && weeklyScores[i][pid] > 0) {
+                        found.push(weeklyScores[i][pid]);
+                    }
+                }
+                if (found.length === 2) {
+                    weekly[pid] = { prev: found[0], curr: found[1] };
+                }
+            });
+
+            return weekly;
+        } {
                         prev: s2[pid],
                         curr: s1[pid]
                     };
@@ -2408,7 +2428,11 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
 
         function getTrend(pid) {
             var w = state.seasonWeekly[pid];
-            if (!w || w.prev <= 0) return null;
+            if (!w || w.prev === undefined || w.prev === null) return null;
+            if (w.prev === 0) {
+                if (w.curr > 0) return { pct: 999, arrows: 3, up: true, down: false, same: false };
+                return { pct: 0, arrows: 0, up: false, down: false, same: true };
+            }
             var pct = ((w.curr - w.prev) / w.prev) * 100;
             var absPct = Math.abs(pct);
             if (absPct < 1) return {
