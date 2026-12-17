@@ -1,4 +1,4 @@
-ff<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 
 <head>
@@ -292,7 +292,7 @@ ff<!DOCTYPE html>
         }
 
         .searchBar::placeholder {
-            color: #556
+            color: #889
         }
 
         .modal {
@@ -516,7 +516,7 @@ ff<!DOCTYPE html>
 
         .legend {
             font-size: 11px;
-            color: #666;
+            color: #99a;
             margin-top: 6px;
             text-align: center
         }
@@ -813,7 +813,7 @@ ff<!DOCTYPE html>
 
         .rosterDataInputs label {
             font-size: 10px;
-            color: #666
+            color: #99a
         }
 
         .modalBox input[type=number]::-webkit-inner-spin-button,
@@ -909,7 +909,7 @@ ff<!DOCTYPE html>
         }
 
         .burgerSection h3 {
-            font-size: 11px;
+            font-size: 13px;
             color: #6ee;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -920,14 +920,14 @@ ff<!DOCTYPE html>
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 13px;
+            font-size: 15px;
             color: #dde;
             padding: 6px 0
         }
 
         .burgerItem .bLabel {
             color: #aab;
-            font-size: 11px;
+            font-size: 13px;
             min-width: 50px
         }
 
@@ -941,8 +941,8 @@ ff<!DOCTYPE html>
             color: #00e5ff;
             border: 1px solid rgba(0, 229, 255, 0.4);
             border-radius: 2px 8px 2px 8px;
-            padding: 5px 12px;
-            font-size: 12px;
+            padding: 6px 14px;
+            font-size: 14px;
             cursor: pointer;
             box-shadow: 0 0 6px rgba(0, 229, 255, 0.1)
         }
@@ -956,7 +956,7 @@ ff<!DOCTYPE html>
             align-items: center;
             gap: 8px;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 16px;
             color: #00e5ff;
             padding: 8px 0
         }
@@ -996,9 +996,9 @@ ff<!DOCTYPE html>
     </div>
     <div class="updated" id="ts" style="margin-top:8px"></div>
     <div class="btnRow">
-        <span class="btn" id="rosterBtn" onclick="showRoster()">👥 My Roster</span>
-        <span class="btn" id="mineBtn" onclick="toggleMine()">⭐ Mine</span>
-        <span class="btn" onclick="loadAll()">↻ Refresh</span>
+        <span class="btn" id="rosterBtn" onclick="showRoster()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" style="vertical-align:middle"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"></path><circle cx="17" cy="7" r="3"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path></svg> My Roster</span>
+        <span class="btn" id="mineBtn" onclick="toggleMine()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" style="vertical-align:middle"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Mine</span>
+        <span class="btn" onclick="loadAll()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" style="vertical-align:middle"><path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M3 22v-6h6"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path></svg> Refresh</span>
         <select class="seasonSel" id="seasonSel" onchange="changeSeason()"></select>
         <select class="seasonSel" id="weekSel" onchange="loadAll()"></select>
     </div>
@@ -1116,25 +1116,25 @@ ff<!DOCTYPE html>
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:8px"><input type="checkbox" id="sellSignal" style="width:auto" onchange="saveSettings()"> Sell Signal</label>
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:8px"><input type="checkbox" id="legendVisible" style="width:auto" onchange="saveSettings()"> Show Column Legend</label>
             <h3>Scoring</h3>
-            <div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.5px;margin-top:8px">Passing</div>
+            <div style="font-size:10px;color:#99a;text-transform:uppercase;letter-spacing:0.5px;margin-top:8px">Passing</div>
             <div class="scoreRow"><label>Pass Yd (pts/100)</label><input type="number" step="0.01" id="scPassYd" onchange="saveSettings()"></div>
             <div class="scoreRow"><label>Pass TD</label><input type="number" step="0.5" id="scPassTd" onchange="saveSettings()"></div>
             <div class="scoreRow"><label>INT (penalty)</label><input type="number" step="0.5" id="scInt" onchange="saveSettings()"></div>
-            <div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.5px;margin-top:8px">Rushing</div>
+            <div style="font-size:10px;color:#99a;text-transform:uppercase;letter-spacing:0.5px;margin-top:8px">Rushing</div>
             <div class="scoreRow"><label>Rush Yd (pts/100)</label><input type="number" step="0.01" id="scRushYd" onchange="saveSettings()"></div>
             <div class="scoreRow"><label>Rush TD</label><input type="number" step="0.5" id="scRushTd" onchange="saveSettings()"></div>
-            <div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.5px;margin-top:8px">Receiving</div>
+            <div style="font-size:10px;color:#99a;text-transform:uppercase;letter-spacing:0.5px;margin-top:8px">Receiving</div>
             <div class="scoreRow"><label>Recv Yd (pts/100)</label><input type="number" step="0.01" id="scRecvYd" onchange="saveSettings()"></div>
             <div class="scoreRow"><label>Recv TD</label><input type="number" step="0.5" id="scRecvTd" onchange="saveSettings()"></div>
             <div class="scoreRow"><label>2PT Conv</label><input type="number" step="0.5" id="scTwoPt" onchange="saveSettings()"></div>
             <div class="scoreRow"><label>Fumble Lost</label><input type="number" step="0.5" id="scFumble" onchange="saveSettings()"></div>
             <div class="scoreRow"><label>Safety</label><input type="number" step="0.5" id="scSafety" onchange="saveSettings()"></div>
-            <div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.5px;margin-top:8px">Kicking</div>
+            <div style="font-size:10px;color:#99a;text-transform:uppercase;letter-spacing:0.5px;margin-top:8px">Kicking</div>
             <div class="scoreRow"><label>XP Made</label><input type="number" step="0.5" id="scXp" onchange="saveSettings()"></div>
             <div class="scoreRow"><label>FG (1–39)</label><input type="number" step="0.5" id="scFg" onchange="saveSettings()"></div>
             <div class="scoreRow"><label>FG (40–49)</label><input type="number" step="0.5" id="scFg40" onchange="saveSettings()"></div>
             <div class="scoreRow"><label>FG (50+)</label><input type="number" step="0.5" id="scFg50" onchange="saveSettings()"></div>
-            <div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.5px;margin-top:8px">D/ST</div>
+            <div style="font-size:10px;color:#99a;text-transform:uppercase;letter-spacing:0.5px;margin-top:8px">D/ST</div>
             <div class="scoreRow"><label>D/ST TD</label><input type="number" step="0.5" id="scDefTd" onchange="saveSettings()"></div>
             <div class="scoreRow"><label>D/ST TO</label><input type="number" step="0.5" id="scDefTo" onchange="saveSettings()"></div>
             <div class="scoreRow"><label>D/ST 0–6 pts</label><input type="number" step="0.5" id="scDef0" onchange="saveSettings()"></div>
@@ -2982,7 +2982,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             } catch (err) {
                 _loading = false;
                 console.error("loadAll failed:", err);
-                document.getElementById("tableWrap").innerHTML = '<div class="loading" style="color:#f66">⚠️ Load failed: ' + err.message + '<br><br><button class="btn" onclick="loadAll()">↻ Retry</button></div>';
+                document.getElementById("tableWrap").innerHTML = '<div class="loading" style="color:#f66"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f66" stroke-width="2" style="vertical-align:middle"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Load failed: ' + err.message + '<br><br><button class="btn" onclick="loadAll()">↻ Retry</button></div>';
             }
         }
         async function loadAllWeather() {
@@ -3078,7 +3078,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             matches.forEach(function(pid) {
                 var p = state.players[pid];
                 var name = p.first_name + " " + p.last_name;
-                h += '<div onclick="document.getElementById(\'search\').value=\'' + name.replace(/'/g, "\\'") + '\' ;renderTable();document.getElementById(\'searchSuggest\').style.display=\'none\'">' + name + ' <span style="color:#666">' + p.team + '</span></div>';
+                h += '<div onclick="document.getElementById(\'search\').value=\'' + name.replace(/'/g, "\\'") + '\' ;renderTable();document.getElementById(\'searchSuggest\').style.display=\'none\'">' + name + ' <span style="color:#99a">' + p.team + '</span></div>';
             });
             if (matches.length) {
                 sug.innerHTML = h;
@@ -3436,7 +3436,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             var h = '<button class="closeBtn" onclick="hideModals()">×</button>';
             h += '<h2>' + name + ageStr + injFull(pid) + '</h2>';
             h += '<div style="color:#888;font-size:13px;margin-bottom:12px"><span style="color:' + posColor(pos) + ';font-weight:700">' + (fp.length ? fp.join("/") : pl.position) + '</span> · ' + team + olBadge + '</div>';
-            h += '<div class="pmSec"><h4>📅 This Season (' + curSeason + ')</h4>';
+            h += '<div class="pmSec"><h4><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" style="vertical-align:middle"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> This Season (' + curSeason + ')</h4>';
             var curWkActual = state.seasonWeekly[pid];
             if (curWkActual && curWkActual.isCurrent) h += '<div class="pmRow"><span class="pmLabel">Week ' + getWeek() + ' Pts</span><span class="pmVal" style="color:#fc3">' + curWkActual.curr.toFixed(1) + '</span></div>';
             h += '<div class="pmRow"><span class="pmLabel">Week ' + getWeek() + ' Projection</span><span class="pmVal" style="color:#4f4">' + proj.toFixed(1) + '</span></div>';
@@ -3565,7 +3565,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             }
             var sellResult = getSellSignal(pid);
             if (sellResult) {
-                h += '<div class="pmRow"><span class="pmLabel">⚠️ Sell Signal</span><span class="pmVal" style="color:#f44">SELL – age ' + getPlayerAge(pid) + ' + decline</span></div>';
+                h += '<div class="pmRow"><span class="pmLabel"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f44" stroke-width="2" style="vertical-align:middle"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Sell Signal</span><span class="pmVal" style="color:#f44">SELL – age ' + getPlayerAge(pid) + ' + decline</span></div>';
             }
             h += '</div>';
             var pastStart = state.multiTrend ? Math.max(2024, curSeason - 3) : Math.max(2024, curSeason - 2);
@@ -3574,7 +3574,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     var pastStats = state.pastSeasons[ys];
                     var pastProj = state.pastSeasonProjections[ys];
                     if (!pastStats && !pastProj) return;
-                    h += '<div class="pmSec"><h4>📅 ' + ys + '</h4>';
+                    h += '<div class="pmSec"><h4><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" style="vertical-align:middle"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ' + ys + '</h4>';
                     if (pastStats) {
                         var pd3 = pastStats[pid];
                         if (pd3) {
@@ -3629,7 +3629,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 return;
             }
             var teamName = localStorage.getItem("ffTeamName") || "";
-            var h = '<div class="sectionTitle">🏟️ ' + (teamName ? teamName + " – " : "") + 'My Games – Weather</div>';
+            var h = '<div class="sectionTitle"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" style="vertical-align:middle"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg> ' + (teamName ? teamName + " – " : "") + 'My Games – Weather</div>';
             var shown = {};
             state.roster.forEach(function(name) {
                 var found = Object.keys(state.players).find(function(pid) {
@@ -3657,7 +3657,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 else if (wdata.isRet && wdata.rs === "open") cl = wdata.sc >= 5 ? "bad" : wdata.sc >= 3 ? "warn" : "ok";
                 else if (wdata.isCanopy) cl = "canopy";
                 else cl = wdata.sc >= 5 ? "bad" : wdata.sc >= 3 ? "warn" : "ok";
-                h += '<div class="gameCard ' + cl + '"><span class="gTeam">' + team + '</span> <span class="gOpp">at ' + opp + ' · ' + ko + '</span><div class="gVenue">📍 ' + (g.venue || VENUES[team] || '') + '</div><div class="gWx">' + wxEmoji(wdata.wc) + ' ' + Math.round(wdata.temp) + '°F · 💨 ' + Math.round(wdata.wd) + ' mph' + windLabel(wdata.wd, wdata.wdDir, team) + ' · 🌧 ' + Math.round(wdata.p) + '%</div>';
+                h += '<div class="gameCard ' + cl + '"><span class="gTeam">' + team + '</span> <span class="gOpp">at ' + opp + ' · ' + ko + '</span><div class="gVenue"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" style="vertical-align:middle"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> ' + (g.venue || VENUES[team] || '') + '</div><div class="gWx">' + wxEmoji(wdata.wc) + ' ' + Math.round(wdata.temp) + '°F · 💨 ' + Math.round(wdata.wd) + ' mph' + windLabel(wdata.wd, wdata.wdDir, team) + ' · 🌧 ' + Math.round(wdata.p) + '%</div>';
                 if (wdata.isRet) h += '<div class="gRoof">Roof likely ' + (wdata.rs === "closed" ? "closed" : "open") + '</div>';
                 if (wdata.isCanopy) h += '<div class="gRoof">Canopy – rain blocked, wind applies</div>';
                 h += '<div class="gPlayers">';
@@ -3985,7 +3985,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
                 var pickVal = pd.pick || "";
                 h += '<div class="rosterItem"><span>' + name + '</span><div class="rosterDataInputs"><label>SAL</label><input type="number" step="1" min="0" value="' + salaryVal + '" onchange="savePlayerData(\'' + name.replace(/'/g, "\\'") + '\',\'salary\',this.value)"><label>PICK</label><input type="number" step="1" min="0" value="' + pickVal + '" onchange="savePlayerData(\'' + name.replace(/'/g, "\\'") + '\',\'pick\',this.value)"></div><button onclick="removeRoster(' + i + ')">×</button></div>';
             });
-            document.getElementById("rosterList").innerHTML = h || '<div style="color:#556;font-size:13px">No players added. Type a name above.</div>';
+            document.getElementById("rosterList").innerHTML = h || '<div style="color:#889;font-size:13px">No players added. Type a name above.</div>';
         }
 
         function renderRosterList() {
@@ -4051,7 +4051,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
                         var benchBtn = canBench(name) ? '<button onclick="slotRemove(\'' + sd.key + '\',' + i + ')" style="background:rgba(138,180,200,0.08);border:1px solid #8ab4c8;border-radius:4px;color:#8ab4c8;font-size:12px;cursor:pointer;padding:4px 10px;margin-right:8px">Bench</button>' : '<button style="background:rgba(255,255,255,0.03);border:1px solid #444;border-radius:4px;color:#555;font-size:12px;cursor:default;padding:4px 10px;margin-right:8px">Bench</button>';
                         h += '<div class="rosterItem" id="slot_' + sd.key + '_' + i + '"><span>' + posLabel + ': <b style="cursor:pointer" onclick="openPlayerByName(\'' + name.replace(/'/g, "\\'") + '\')">' + name + '</b>' + injStatusHtml(name) + ' <span style="color:#888;font-size:11px">' + displayPos(getPlayerPos(name)) + '</span></span><span>' + benchBtn + '<button onclick="confirmRelease(\'' + name.replace(/'/g, "\\'") + '\')" style="background:rgba(255,68,68,0.08);border:1px solid #f44;border-radius:4px;color:#f44;font-size:12px;cursor:pointer;padding:4px 10px;margin-right:8px">Release</button>' + (canGoToIR(name) ? '<button onclick="movePlayerToIR(\'' + name.replace(/'/g, "\\'") + '\')" style="background:rgba(255,170,0,0.08);border:1px solid #fa0;border-radius:4px;color:#fa0;font-size:12px;cursor:pointer;padding:4px 10px">IR</button>' : '') + '</span></div>';
                     } else {
-                        h += '<div class="rosterItem" id="slot_' + sd.key + '_' + i + '"><span style="color:#666">' + posLabel + ':</span><button class="btn" style="padding:2px 8px;font-size:11px" onclick="slotSearch(\'' + sd.key + '\',' + i + ')">+ Add</button></div>';
+                        h += '<div class="rosterItem" id="slot_' + sd.key + '_' + i + '"><span style="color:#99a">' + posLabel + ':</span><button class="btn" style="padding:2px 8px;font-size:11px" onclick="slotSearch(\'' + sd.key + '\',' + i + ')">+ Add</button></div>';
                     }
                 }
             });
@@ -4063,7 +4063,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
                     var startBtn = canPromote(bn) ? '<button onclick="promoteBench(\'' + bn.replace(/'/g, "\\'") + '\',' + b + ')" style="background:rgba(68,255,68,0.08);border:1px solid #4f4;border-radius:4px;color:#4f4;font-size:12px;cursor:pointer;padding:4px 10px;margin-right:8px">→ Start</button>' : '<button style="background:rgba(255,255,255,0.03);border:1px solid #444;border-radius:4px;color:#555;font-size:12px;cursor:default;padding:4px 10px;margin-right:8px">→ Start</button>';
                     h += '<div class="rosterItem" id="slot_bench_' + b + '"><span><b style="cursor:pointer" onclick="openPlayerByName(\'' + bn.replace(/'/g, "\\'") + '\')">' + bn + '</b>' + injStatusHtml(bn) + ' <span style="color:#888;font-size:11px">' + displayPos(getPlayerPos(bn)) + '</span></span><span>' + startBtn + '<button onclick="confirmRelease(\'' + bn.replace(/'/g, "\\'") + '\')" style="background:rgba(255,68,68,0.08);border:1px solid #f44;border-radius:4px;color:#f44;font-size:12px;cursor:pointer;padding:4px 10px;margin-right:8px">Release</button>' + (canGoToIR(bn) ? '<button onclick="movePlayerToIR(\'' + bn.replace(/'/g, "\\'") + '\')" style="background:rgba(255,170,0,0.08);border:1px solid #fa0;border-radius:4px;color:#fa0;font-size:12px;cursor:pointer;padding:4px 10px">IR</button>' : '') + '</span></div>';
                 } else {
-                    h += '<div class="rosterItem" id="slot_bench_' + b + '"><span style="color:#666">Bench ' + (b + 1) + ':</span><button class="btn" style="padding:2px 8px;font-size:11px" onclick="slotSearch(\'bench\',' + b + ')">+ Add</button></div>';
+                    h += '<div class="rosterItem" id="slot_bench_' + b + '"><span style="color:#99a">Bench ' + (b + 1) + ':</span><button class="btn" style="padding:2px 8px;font-size:11px" onclick="slotSearch(\'bench\',' + b + ')">+ Add</button></div>';
                 }
             }
             h += '<div style="font-size:11px;color:#00e5ff;text-transform:uppercase;letter-spacing:0.5px;margin:12px 0 6px;font-weight:700">Injured Reserve (' + rs.ir.length + '/' + state.irSize + ')</div>';
@@ -4073,7 +4073,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
                     var actBtn = canActivate(irn) ? '<button onclick="activateFromIR(\'' + irn.replace(/'/g, "\\'") + '\')" style="background:rgba(68,255,68,0.08);border:1px solid #4f4;border-radius:4px;color:#4f4;font-size:12px;cursor:pointer;padding:4px 10px;margin-right:8px">Activate</button>' : '<button style="background:rgba(255,255,255,0.03);border:1px solid #444;border-radius:4px;color:#555;font-size:12px;cursor:default;padding:4px 10px;margin-right:8px">Activate</button>';
                     h += '<div class="rosterItem" id="slot_ir_' + ir + '"><span style="color:#fa0"><b style="cursor:pointer" onclick="openPlayerByName(\'' + irn.replace(/'/g, "\\'") + '\')">' + irn + '</b>' + injStatusHtml(irn) + ' <span style="font-size:11px">' + displayPos(getPlayerPos(irn)) + '</span></span><span>' + actBtn + '<button onclick="confirmRelease(\'' + irn.replace(/'/g, "\\'") + '\')" style="background:rgba(255,68,68,0.08);border:1px solid #f44;border-radius:4px;color:#f44;font-size:12px;cursor:pointer;padding:4px 10px">Release</button></span></div>';
                 } else {
-                    h += '<div class="rosterItem" id="slot_ir_' + ir + '"><span style="color:#666">IR ' + (ir + 1) + ':</span><span style="color:#556;font-size:11px">Use "IR" button on bench player</span></div>';
+                    h += '<div class="rosterItem" id="slot_ir_' + ir + '"><span style="color:#99a">IR ' + (ir + 1) + ':</span><span style="color:#889;font-size:11px">Use "IR" button on bench player</span></div>';
                 }
             }
             document.getElementById("rosterSlots").innerHTML = h;
@@ -4281,9 +4281,9 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
             }
             var h = "";
             results.forEach(function(name) {
-                h += '<div style="padding:4px 0;cursor:pointer;font-size:13px" onclick="slotAddPlayer(\'' + slot + '\',' + idx + ',\'' + name.replace(/'/g, "\\'") + '\')">' + name + ' <span style="color:#666">' + displayPos(getPlayerPos(name)) + '</span></div>';
+                h += '<div style="padding:4px 0;cursor:pointer;font-size:13px" onclick="slotAddPlayer(\'' + slot + '\',' + idx + ',\'' + name.replace(/'/g, "\\'") + '\')">' + name + ' <span style="color:#99a">' + displayPos(getPlayerPos(name)) + '</span></div>';
             });
-            document.getElementById("slotSearchResults").innerHTML = h || '<div style="color:#556;font-size:12px">Type to search...</div>';
+            document.getElementById("slotSearchResults").innerHTML = h || '<div style="color:#889;font-size:12px">Type to search...</div>';
         }
 
         function slotAddPlayer(slot, idx, name) {
