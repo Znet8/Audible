@@ -2068,10 +2068,6 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
 
         function getProjPts(s) {
             if (!s) return 0;
-            if (state.ppr === 1) return s.pts_ppr || scorePlayer(s);
-            if (state.ppr === 0.5) return s.pts_half_ppr || scorePlayer(s);
-            if (state.ppr === 0) return s.pts_std || scorePlayer(s);
-            if (state.ppr === 2) return (s.pts_ppr || scorePlayer(s)) + (s.rec || 0);
             return scorePlayer(s);
         }
 
