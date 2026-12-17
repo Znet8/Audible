@@ -2397,7 +2397,6 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             );
 
             var weeklyScores = results.map(function(r) { return extractScores(r); });
-    if (Object.keys(weeklyScores[0]).length === 0) return {};
 
             var weekly = {};
             var allPids = new Set();
@@ -2413,7 +2412,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     }
                 }
                 if (found.length === 2) {
-                    weekly[pid] = { prev: found[0], curr: found[1] };
+                    weekly[pid] = { prev: found[0], curr: found[1], isCurrent: weeklyScores[0][pid] !== undefined && weeklyScores[0][pid] > 0 };
                 }
             });
 
@@ -3220,7 +3219,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 h += '<td class="proj">' + (hasGame || proj > 0 ? proj.toFixed(1) : 'BYE') + '</td>';
                 h += '<td class="wxAdj wxCol">' + ((hasGame || proj > 0) && wxPct > 0 ? adjProj.toFixed(1) : "–") + '</td>';
                 var lastW = state.seasonWeekly[p.pid];
-                h += '<td class="actual">' + (lastW ? lastW.curr.toFixed(1) : "–") + '</td>';
+                h += '<td class="actual">' + (lastW && lastW.isCurrent ? lastW.curr.toFixed(1) : "–") + '</td>';
                 h += '<td class="' + (state.multiTrend ? 'multiTrendCol' : 'trendCol') + '">' + trendHtml + '</td>';
                 h += '<td class="olCol">' + olHtml + '</td>';
                 h += '<td class="actual">' + (seasonAvg ? seasonAvg.toFixed(1) : "–") + '</td>';
