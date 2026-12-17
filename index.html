@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ff<!DOCTYPE html>
 <html>
 
 <head>
@@ -851,6 +851,120 @@
             background: rgba(42, 53, 80, 0.9)
         }
 
+        #burgerBtn {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 150;
+            width: 40px;
+            height: 40px;
+            background: #1a2a2a;
+            border: 2px solid rgba(0, 229, 255, 0.5);
+            border-radius: 2px 8px 2px 8px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.15), inset 0 0 6px rgba(0, 229, 255, 0.05)
+        }
+
+        #burgerBtn span {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: #00e5ff;
+            border-radius: 1px
+        }
+
+        #burgerPanel {
+            position: fixed;
+            top: 58px;
+            right: 12px;
+            z-index: 150;
+            background: #1a2a2a;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 8px;
+            padding: 16px;
+            min-width: 220px;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.1);
+            display: none
+        }
+
+        #burgerPanel.show {
+            display: block
+        }
+
+        .burgerSection {
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.1)
+        }
+
+        .burgerSection:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none
+        }
+
+        .burgerSection h3 {
+            font-size: 11px;
+            color: #00e5ff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 8px
+        }
+
+        .burgerItem {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #ccc;
+            padding: 6px 0
+        }
+
+        .burgerItem .bLabel {
+            color: #888;
+            font-size: 11px;
+            min-width: 50px
+        }
+
+        .burgerItem .bVal {
+            color: #fff;
+            font-weight: 600
+        }
+
+        .burgerItem button {
+            background: #1a2a2a;
+            color: #00e5ff;
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            border-radius: 2px 8px 2px 8px;
+            padding: 5px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0 0 6px rgba(0, 229, 255, 0.1)
+        }
+
+        .burgerItem button:active {
+            background: #2a3a3a
+        }
+
+        .burgerSettings {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #00e5ff;
+            padding: 8px 0
+        }
+
+        .burgerSettings:hover {
+            color: #fff
+        }
+
     </style>
 </head>
 
@@ -862,6 +976,18 @@
             <p style="font-size:10px;color:#888;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:24px">Advanced Fantasy Football</p><input id="emailInput" type="email" placeholder="Enter your email..." style="width:100%;background:#0a1a1a;border:1px solid rgba(0,229,255,0.3);border-radius:6px;padding:12px 14px;color:#fff;font-size:16px;box-sizing:border-box;margin-bottom:12px"><input id="passInput" type="password" placeholder="Create a password..." style="width:100%;background:#0a1a1a;border:1px solid rgba(0,229,255,0.3);border-radius:6px;padding:12px 14px;color:#fff;font-size:16px;box-sizing:border-box;margin-bottom:12px"><input id="teamNameInput" type="text" placeholder="Team name..." style="width:100%;background:#0a1a1a;border:1px solid rgba(0,229,255,0.3);border-radius:6px;padding:12px 14px;color:#fff;font-size:16px;box-sizing:border-box;margin-bottom:12px" onkeydown="if(event.key==='Enter')saveEmail()"><button class="btn" style="width:100%;text-align:center;margin-bottom:8px" onclick="saveEmail()">Sign Up</button><button class="btn" style="width:100%;text-align:center;margin-bottom:8px;opacity:0.8" onclick="loginEmail()">Log In</button><button class="btn" style="width:100%;text-align:center;opacity:0.6" onclick="skipWelcome()">Skip for Later</button>
         </div>
     </div>
+    <div id="burgerBtn" onclick="toggleBurger()"><span></span><span></span><span></span></div>
+    <div id="burgerPanel">
+        <div class="burgerSection">
+            <h3>Account</h3>
+            <div class="burgerItem"><span class="bLabel">Email</span><span class="bVal" id="burgerEmail">–</span></div>
+            <div class="burgerItem"><span class="bLabel">Team</span><span class="bVal" id="burgerTeam" style="color:#00e5ff">–</span></div>
+            <div class="burgerItem" style="margin-top:8px"><button id="burgerAuthBtn" onclick="burgerAuthClick()">Log In</button></div>
+        </div>
+        <div class="burgerSection">
+            <div class="burgerSettings" onclick="toggleBurger();showSettings()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Settings</div>
+        </div>
+    </div>
     <div style="display:flex;align-items:flex-start;gap:16px">
         <div style="text-align:center">
             <h1 style="margin-bottom:0;line-height:1">AudibleFF</h1><span style="font-size:14px;color:#888;letter-spacing:1px;display:block;margin-top:-4px">Adjust. Execute.</span><span id="headerTeam" style="font-size:10px;color:#00e5ff;letter-spacing:0.5px;display:block;margin-top:2px"></span>
@@ -870,7 +996,6 @@
     </div>
     <div class="updated" id="ts" style="margin-top:8px"></div>
     <div class="btnRow">
-        <span class="btn" onclick="showSettings()">⚙️ Settings</span>
         <span class="btn" id="rosterBtn" onclick="showRoster()">👥 My Roster</span>
         <span class="btn" id="mineBtn" onclick="toggleMine()">⭐ Mine</span>
         <span class="btn" onclick="loadAll()">↻ Refresh</span>
@@ -4604,6 +4729,52 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
                 if (ht) ht.textContent = tn;
             }
         })();
+        function toggleBurger() {
+            var p = document.getElementById("burgerPanel");
+            p.classList.toggle("show");
+            updateBurgerAccount();
+        }
+
+        function updateBurgerAccount() {
+            var email = localStorage.getItem("ffUserEmail") || "–";
+            var team = localStorage.getItem("ffTeamName") || "–";
+            var registered = localStorage.getItem("ffUserRegistered") === "1";
+            var skipped = localStorage.getItem("ffUserSkipped") === "1";
+            document.getElementById("burgerEmail").textContent = email;
+            document.getElementById("burgerTeam").textContent = team;
+            var btn = document.getElementById("burgerAuthBtn");
+            if (registered || skipped) {
+                btn.textContent = "Log Out";
+            } else {
+                btn.textContent = "Log In";
+            }
+        }
+
+        function burgerAuthClick() {
+            var registered = localStorage.getItem("ffUserRegistered") === "1";
+            var skipped = localStorage.getItem("ffUserSkipped") === "1";
+            if (registered || skipped) {
+                localStorage.removeItem("ffUserRegistered");
+                localStorage.removeItem("ffUserSkipped");
+                localStorage.removeItem("ffUserEmail");
+                localStorage.removeItem("ffUserPass");
+                localStorage.removeItem("ffTeamName");
+                document.getElementById("headerTeam").textContent = "";
+                updateBurgerAccount();
+            } else {
+                document.getElementById("welcomeOverlay").style.display = "flex";
+                document.getElementById("burgerPanel").classList.remove("show");
+            }
+        }
+
+        document.addEventListener("click", function(e) {
+            var panel = document.getElementById("burgerPanel");
+            var btn = document.getElementById("burgerBtn");
+            if (panel.classList.contains("show") && !e.target.closest("#burgerPanel") && !e.target.closest("#burgerBtn")) {
+                panel.classList.remove("show");
+            }
+        });
+
         buildSeasonDropdown();
         buildWeekDropdown();
         applyLegendVisibility();
