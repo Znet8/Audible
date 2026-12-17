@@ -2530,22 +2530,8 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             if (col === "pos") return p.fp ? p.fp[0] || "" : p.pos;
             if (col === "team") return p.team;
             if (col === "proj") {
-                var proj = getProjPts(state.projections[p.pid]);
-                var opp = getOpponent(p.team);
-                var wdata = state.weatherData[p.team];
-                var fp = p.fp || [];
-                var pos = fp.length ? fp[0] : p.pos;
-                if (wdata && wdata.sc > 0) {
-                    if (pos === "DEF" || pos === "D/ST") {
-                        var boost = weatherBoostPct(wdata.sc, p.team);
-                        return proj * (1 + boost);
-                    } else {
-                        var adj = weatherAdjustPct(pos, wdata.sc, opp);
-                        return proj * (1 - adj);
-                    }
-                }
-                return proj;
-            }
+                return getProjPts(state.projections[p.pid]);
+            }   
             if (col === "sproj") {
                 var sp = state.seasonProjections[p.pid];
                 return sp ? sp.total : 0;
