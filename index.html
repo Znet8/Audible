@@ -885,7 +885,7 @@
             <span><b>Wk Proj</b> = this week's projected pts</span>
             <span><b>Wx Proj</b> = weather-adjusted projection</span>
             <span><b>Pts</b> = actual pts scored this week</span>
-            <span><b>Trend</b> = last 2 games direction</span>
+            <span><b>Trend</b> = pts diff (last 2 wks vs prior 2 wks) · green >+5 · yellow ±5 · red <-5</span>
             <span><b>OL</b> = offensive line rank (pos-weighted)</span>
             <span><b>Avg</b> = actual avg pts/wk this season</span>
             <span><b>Total</b> = season total pts so far</span>
@@ -2427,7 +2427,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 if (w.trendCurr > 0) return { pct: 999, arrows: 3, up: true, down: false, same: false };
                 return { pct: 0, arrows: 0, up: false, down: false, same: true };
             }
-            var pct = ((w.trendCurr - w.trendPrev) / w.trendPrev) * 100;
+            var pct = w.trendCurr - w.trendPrev;
             var absPct = Math.abs(pct);
             if (absPct < 1) return {
                 pct: 0,
@@ -2437,8 +2437,8 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 same: true
             };
             var arrows = 1;
-            if (absPct >= 30) arrows = 3;
-            else if (absPct >= 15) arrows = 2;
+            if (absPct >= 10) arrows = 3;
+            else if (absPct >= 5) arrows = 2;
             return {
                 pct: pct,
                 arrows: arrows,
@@ -3151,10 +3151,11 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     }
                 } else if (trend && !trend.same) {
                     var arrowChar = trend.up ? "▲" : "▼";
-                    var color = trend.up ? "#4f4" : "#f44";
+                    var color = trend.pct > 5 ? "#4f4" : trend.pct > -5 ? "#fc3" : "#f44";
                     var arrows = "";
                     for (var ai = 0; ai < trend.arrows; ai++) arrows += arrowChar;
-                    trendHtml = '<span style="color:' + color + '">' + arrows + ' ' + Math.round(trend.pct) + '%</span>';
+                    var sign = trend.up ? "+" : "";
+                    trendHtml = '<span style="color:' + color + '">' + arrows + ' ' + sign + trend.pct.toFixed(1) + '</span>';
                 } else if (trend && trend.same) {
                     trendHtml = '<span style="color:#888">—</span>';
                 }
@@ -3336,10 +3337,11 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             var trend = getTrend(pid);
             if (trend && !trend.same) {
                 var arrowChar = trend.up ? "▲" : "▼";
-                var color = trend.up ? "#4f4" : "#f44";
+                var color = trend.pct > 5 ? "#4f4" : trend.pct > -5 ? "#fc3" : "#f44";
                 var arrows = "";
                 for (var ai = 0; ai < trend.arrows; ai++) arrows += arrowChar;
-                h += '<span class="pmVal" style="color:' + color + '">' + arrows + ' ' + Math.round(trend.pct) + '%</span></div>';
+                var sign = trend.up ? "+" : "";
+                h += '<span class="pmVal" style="color:' + color + '">' + arrows + ' ' + sign + trend.pct.toFixed(1) + '</span></div>';
             } else if (trend && trend.same) {
                 h += '<span class="pmVal" style="color:#888">— flat</span></div>';
             } else {
