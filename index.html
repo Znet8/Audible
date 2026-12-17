@@ -3299,7 +3299,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             h += '<div style="color:#888;font-size:13px;margin-bottom:12px"><span style="color:' + posColor(pos) + ';font-weight:700">' + (fp.length ? fp.join("/") : pl.position) + '</span> · ' + team + olBadge + '</div>';
             h += '<div class="pmSec"><h4>📅 This Season (' + curSeason + ')</h4>';
             var curWkActual = state.seasonWeekly[pid];
-            if (curWkActual) h += '<div class="pmRow"><span class="pmLabel">Week ' + getWeek() + ' Pts</span><span class="pmVal" style="color:#fc3">' + curWkActual.curr.toFixed(1) + '</span></div>';
+            if (curWkActual && curWkActual.isCurrent) h += '<div class="pmRow"><span class="pmLabel">Week ' + getWeek() + ' Pts</span><span class="pmVal" style="color:#fc3">' + curWkActual.curr.toFixed(1) + '</span></div>';
             h += '<div class="pmRow"><span class="pmLabel">Week ' + getWeek() + ' Projection</span><span class="pmVal" style="color:#4f4">' + proj.toFixed(1) + '</span></div>';
             var wdata = state.weatherData[team];
             if (wdata && wdata.sc > 0) {
