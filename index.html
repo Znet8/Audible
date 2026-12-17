@@ -160,7 +160,8 @@
 
         td {
             padding: 7px 6px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05)
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            white-space: nowrap
         }
 
         tr:nth-child(even) {
@@ -3171,7 +3172,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     var seasonEstimate = (seasonTotal / seasonWeeks) * 18;
                     var pctColor = pct > 100 ? "#4f4" : pct < 100 ? "#f44" : "#888";
                     var pctArrow = pct > 100 ? "▲" : pct < 100 ? "▼" : "–";
-                    vsHtml = '<span style="color:#fc3;font-weight:600">' + seasonEstimate.toFixed(0) + '</span> <span style="color:' + pctColor + ';font-size:11px">' + pctArrow + pct + '%</span>';
+                    vsHtml = '<span style="color:#fc3;font-weight:600">' + seasonEstimate.toFixed(0) + '</span><br><span style="color:' + pctColor + ';font-size:11px">' + pctArrow + pct + '%</span>';
                 }
                 var posDisplay = displayPos(p.fp ? p.fp.join("/") : p.pos);
                 var posCol = posColor(pos);
