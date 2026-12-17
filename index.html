@@ -2366,9 +2366,9 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             return store;
         }
         async function fetchRecentWeeks(season, week) {
-            if (week < 3) return {};
-            var w1 = week - 1;
-            var w2 = week - 2;
+            if (week < 2) return {};
+            var w1 = week;
+            var w2 = week - 1;
 
             function extractScores(data) {
                 var scores = {};
@@ -2999,8 +2999,6 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             filtered.sort(function(a, b) {
                 var isA = state.roster.indexOf(a.first + " " + a.last) >= 0;
                 var isB = state.roster.indexOf(b.first + " " + b.last) >= 0;
-                if (isA && !isB) return -1;
-                if (!isA && isB) return 1;
                 var va = getSortVal(a, state.sortCol);
                 var vb = getSortVal(b, state.sortCol);
                 if (typeof va === "string") return state.sortDir * va.localeCompare(vb);
