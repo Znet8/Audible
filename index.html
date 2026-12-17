@@ -3153,7 +3153,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     var arrowChar = trend.up ? "▲" : "▼";
                     var color = trend.pct > 5 ? "#4f4" : trend.pct > -5 ? "#fc3" : "#f44";
                     var arrows = "";
-                    for (var ai = 0; ai < trend.arrows; ai++) arrows += arrowChar;
+                    for (var ai = 0; ai < trend.arrows; ai++) arrows += arrowChar + (ai < trend.arrows - 1 ? '<br>' : '');
                     var sign = trend.up ? "+" : "";
                     trendHtml = '<span style="color:' + color + '">' + arrows + ' ' + sign + trend.pct.toFixed(1) + '</span>';
                 } else if (trend && trend.same) {
@@ -3339,7 +3339,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 var arrowChar = trend.up ? "▲" : "▼";
                 var color = trend.pct > 5 ? "#4f4" : trend.pct > -5 ? "#fc3" : "#f44";
                 var arrows = "";
-                for (var ai = 0; ai < trend.arrows; ai++) arrows += arrowChar;
+                for (var ai = 0; ai < trend.arrows; ai++) arrows += arrowChar + (ai < trend.arrows - 1 ? '<br>' : '');
                 var sign = trend.up ? "+" : "";
                 h += '<span class="pmVal" style="color:' + color + '">' + arrows + ' ' + sign + trend.pct.toFixed(1) + '</span></div>';
             } else if (trend && trend.same) {
