@@ -978,32 +978,9 @@
     </div>
     <div id="burgerBtn" onclick="toggleBurger()"><span></span><span></span><span></span></div>
     <div id="burgerPanel">
-        <div class="burgerSection">
-            <h3>Account</h3>
-            <div class="burgerItem"><span class="bLabel">Email</span><span class="bVal" id="burgerEmail">–</span></div>
-            <div class="burgerItem"><span class="bLabel">Team</span><span class="bVal" id="burgerTeam" style="color:#00e5ff">–</span></div>
-            <div class="burgerItem" style="margin-top:8px"><button id="burgerAuthBtn" onclick="burgerAuthClick()">Log In</button></div>
-        </div>
-        <div class="burgerSection">
-            <h3>Support</h3>
-            <div style="margin-bottom:8px">
-                <select id="supportType" style="width:100%;background:#0a1a1a;border:1px solid #334;border-radius:4px;padding:6px 8px;color:#dde;font-size:13px;box-sizing:border-box">
-                    <option value="bug">Bug Report</option>
-                    <option value="feature">Feature Request</option>
-                </select>
-            </div>
-            <div style="margin-bottom:8px">
-                <input id="supportTitle" type="text" placeholder="Title..." style="width:100%;background:#0a1a1a;border:1px solid #334;border-radius:4px;padding:6px 8px;color:#dde;font-size:13px;box-sizing:border-box">
-            </div>
-            <div style="margin-bottom:8px">
-                <textarea id="supportDesc" placeholder="Describe the issue or request..." rows="3" style="width:100%;background:#0a1a1a;border:1px solid #334;border-radius:4px;padding:6px 8px;color:#dde;font-size:13px;box-sizing:border-box;resize:vertical"></textarea>
-            </div>
-            <button id="supportSubmit" style="width:100%;background:#1a2a2a;color:#00e5ff;border:1px solid rgba(0,229,255,0.4);border-radius:2px 8px 2px 8px;padding:6px 14px;font-size:13px;cursor:pointer;box-shadow:0 0 6px rgba(0,229,255,0.1)" onclick="submitSupport()">Submit</button>
-            <div id="supportStatus" style="font-size:11px;margin-top:6px;text-align:center"></div>
-        </div>
-        <div class="burgerSection">
-            <div class="burgerSettings" onclick="document.getElementById('burgerPanel').classList.remove('show');showSettings()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Settings</div>
-        </div>
+        <div class="burgerSection"><div class="burgerSettings" onclick="openAccountModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" style="vertical-align:middle"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"></path></svg> Account</div></div>
+        <div class="burgerSection"><div class="burgerSettings" onclick="openSupportModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" style="vertical-align:middle"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Support</div></div>
+        <div class="burgerSection"><div class="burgerSettings" onclick="document.getElementById('burgerPanel').classList.remove('show');showSettings()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Settings</div></div>
     </div>
     <div style="display:flex;align-items:flex-start;gap:16px">
         <div style="text-align:center">
@@ -1174,6 +1151,35 @@
             </div>
             <div id="capBarContainer"></div>
             <div id="rosterSlots"></div>
+        </div>
+    </div>
+    <div class="modal" id="accountModal">
+        <div class="modalBox">
+            <button class="closeBtn" onclick="hideModals()">×</button>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" style="vertical-align:middle"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"></path></svg> Account</h2>
+            <div class="pmRow"><span class="pmLabel">Email</span><span class="pmVal" id="acctEmail">–</span></div>
+            <div class="pmRow"><span class="pmLabel">Team</span><span class="pmVal" id="acctTeam" style="color:#00e5ff">–</span></div>
+            <div style="margin-top:16px"><button class="btn" style="width:100%;text-align:center" id="acctAuthBtn" onclick="burgerAuthClick()">Log In</button></div>
+        </div>
+    </div>
+    <div class="modal" id="supportModal">
+        <div class="modalBox">
+            <button class="closeBtn" onclick="hideModals()">×</button>
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" style="vertical-align:middle"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Support</h2>
+            <div style="margin-bottom:8px">
+                <select id="supportType" style="width:100%;background:#0a1a1a;border:1px solid #334;border-radius:4px;padding:6px 8px;color:#dde;font-size:13px;box-sizing:border-box">
+                    <option value="bug">Bug Report</option>
+                    <option value="feature">Feature Request</option>
+                </select>
+            </div>
+            <div style="margin-bottom:8px">
+                <input id="supportTitle" type="text" placeholder="Title..." style="width:100%;background:#0a1a1a;border:1px solid #334;border-radius:4px;padding:6px 8px;color:#dde;font-size:13px;box-sizing:border-box">
+            </div>
+            <div style="margin-bottom:8px">
+                <textarea id="supportDesc" placeholder="Describe the issue or request..." rows="4" style="width:100%;background:#0a1a1a;border:1px solid #334;border-radius:4px;padding:6px 8px;color:#dde;font-size:13px;box-sizing:border-box;resize:vertical"></textarea>
+            </div>
+            <button style="width:100%;background:#1a2a2a;color:#00e5ff;border:1px solid rgba(0,229,255,0.4);border-radius:2px 8px 2px 8px;padding:8px 14px;font-size:14px;cursor:pointer;box-shadow:0 0 6px rgba(0,229,255,0.1)" onclick="submitSupport()">Submit</button>
+            <div id="supportStatus" style="font-size:11px;margin-top:8px;text-align:center"></div>
         </div>
     </div>
     <div class="modal" id="playerModal">
@@ -4642,6 +4648,8 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
             document.getElementById("settingsModal").classList.remove("show");
             document.getElementById("rosterModal").classList.remove("show");
             document.getElementById("playerModal").classList.remove("show");
+            document.getElementById("accountModal").classList.remove("show");
+            document.getElementById("supportModal").classList.remove("show");
         }
         document.querySelectorAll(".modal").forEach(function(m) {
             m.addEventListener("click", function(e) {
@@ -4782,26 +4790,29 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
             });
         }
 
+        function openAccountModal() {
+            document.getElementById("burgerPanel").classList.remove("show");
+            var email = localStorage.getItem("ffUserEmail") || "–";
+            var team = localStorage.getItem("ffTeamName") || "–";
+            var registered = localStorage.getItem("ffUserRegistered") === "1";
+            var skipped = localStorage.getItem("ffUserSkipped") === "1";
+            document.getElementById("acctEmail").textContent = email;
+            document.getElementById("acctTeam").textContent = team;
+            document.getElementById("acctAuthBtn").textContent = (registered || skipped) ? "Log Out" : "Log In";
+            document.getElementById("accountModal").classList.add("show");
+        }
+
+        function openSupportModal() {
+            document.getElementById("burgerPanel").classList.remove("show");
+            document.getElementById("supportModal").classList.add("show");
+        }
+
         function toggleBurger() {
             var p = document.getElementById("burgerPanel");
             p.classList.toggle("show");
             updateBurgerAccount();
         }
 
-        function updateBurgerAccount() {
-            var email = localStorage.getItem("ffUserEmail") || "–";
-            var team = localStorage.getItem("ffTeamName") || "–";
-            var registered = localStorage.getItem("ffUserRegistered") === "1";
-            var skipped = localStorage.getItem("ffUserSkipped") === "1";
-            document.getElementById("burgerEmail").textContent = email;
-            document.getElementById("burgerTeam").textContent = team;
-            var btn = document.getElementById("burgerAuthBtn");
-            if (registered || skipped) {
-                btn.textContent = "Log Out";
-            } else {
-                btn.textContent = "Log In";
-            }
-        }
 
         function burgerAuthClick() {
             var registered = localStorage.getItem("ffUserRegistered") === "1";
