@@ -1739,14 +1739,14 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             var cacheKey = "ffInjuryData_" + getSeason();
             try {
                 var cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
-                if (cached) return cached;
+                if (cached && Object.keys(cached).length > 0) return cached;
             } catch (e) {}
             var curSeason = getSeason();
             var lookup = {};
             var years = [];
             for (var yr = 2024; yr <= curSeason; yr++) years.push(yr);
             var injResults = await Promise.all(years.map(function(yr) {
-                return fetchWithTimeout("https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_" + yr + ".csv", 10000).then(function(r) {
+                return fetchWithTimeout("https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_" + yr + ".csv", 30000).then(function(r) {
                     if (!r.ok) return null;
                     return r.text();
                 }).catch(function() { return null; });
@@ -1772,9 +1772,9 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     }
                 }
             });
-            try {
-                localStorage.setItem(cacheKey, JSON.stringify(lookup));
-            } catch (e) {}
+            if (Object.keys(lookup).length > 0) {
+                try { localStorage.setItem(cacheKey, JSON.stringify(lookup)); } catch (e) {}
+            }
             return lookup;
         }
 
@@ -2619,7 +2619,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             var cacheKey = "ffSeasonProjTotal_" + season + "_" + state.ppr;
             try {
                 var cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
-                if (cached) return cached;
+                if (cached && Object.keys(cached).length > 0) return cached;
             } catch (e) {}
             var store = {};
             var weeklyTotals = {};
