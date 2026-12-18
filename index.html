@@ -2113,7 +2113,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 posPlayers[pos].forEach(function(p) {
                     all.push({
                         pid: p.pid,
-                        vorp: p.pts - replacement[pos]
+                        vorp: p.pts - (replacement[pos] * p.weeks)
                     });
                 });
             });
