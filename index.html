@@ -2616,16 +2616,14 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             };
         }
         async function fetchSeasonProjections(season) {
-            var curWk2 = parseInt(document.getElementById("weekSel").value) || getWeek();
-            var cacheKey = "ffSeasonProjTotal_" + season + "_" + state.ppr + "_w" + curWk2;
+            var cacheKey = "ffSeasonProjTotal_v3_" + season + "_" + state.ppr;
             try {
                 var cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
                 if (cached && Object.keys(cached).length > 0) return cached;
             } catch (e) {}
             var store = {};
             var weeklyTotals = {};
-            var curWk = parseInt(document.getElementById("weekSel").value) || getWeek();
-            var projWeeks = [Math.max(1, curWk - 3), Math.max(1, curWk - 2), Math.max(1, curWk - 1), curWk];
+            var projWeeks = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
             var projResults = await Promise.all(projWeeks.map(function(w) {
                 return fetchWithTimeout("https://api.sleeper.app/projections/nfl/" + season + "/" + w + "?season_type=regular", 15000).then(function(r) {
                     if (!r.ok) throw r.status;
@@ -2645,9 +2643,8 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 });
             });
             Object.keys(weeklyTotals).forEach(function(pid) {
-                var avgPerWeek = weeklyTotals[pid] / 4;
                 store[pid] = {
-                    total: avgPerWeek * 18,
+                    total: weeklyTotals[pid],
                     weeks: 18
                 };
             });
@@ -3339,7 +3336,8 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 }
                 var vsHtml = "–";
                 if (seasonTotal > 0 && seasonProj > 0 && seasonWeeks > 0) {
-                    var fairProj = (seasonProj / 18) * seasonWeeks;
+                    var curWk = parseInt(document.getElementById("weekSel").value) || getWeek();
+                    var fairProj = (seasonProj / 18) * curWk;
                     var pct = Math.round((seasonTotal / fairProj) * 100);
                     var seasonEstimate = (seasonTotal / seasonWeeks) * 18;
                     var pctColor = pct > 100 ? "#4f4" : pct < 100 ? "#f44" : "#888";
