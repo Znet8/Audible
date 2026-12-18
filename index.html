@@ -2909,7 +2909,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     }
                 });
                 state.adpData = results[2];
-                state.injuryData = await fetchInjuryData();
+                fetchInjuryData().then(function(d) { state.injuryData = d; renderTable(); });
                 var adpArr = Object.keys(state.adpData).filter(function(pid) { return state.players[pid]; }).map(function(pid) {
                     return {
                         pid: pid,
@@ -2988,8 +2988,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                         venue: c.venue ? c.venue.fullName : ""
                     });
                 });
-                var newWx = await loadAllWeather();
-                if (Object.keys(newWx).length > 0) state.weatherData = newWx;
+                loadAllWeather().then(function(newWx) { if (Object.keys(newWx).length > 0) { state.weatherData = newWx; renderTable(); renderMyGames(); } });
                 buildSeasonDropdown();
                 var warn = state.games.length ? "" : " ⚠️ No game data";
                 document.getElementById("ts").textContent = "Week " + week + " · " + season + " · Updated " + new Date().toLocaleTimeString([], {
