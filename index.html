@@ -2591,8 +2591,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
         function getTrend(pid) {
             var w = state.seasonWeekly[pid];
             if (!w || w.trendPrev === undefined || w.trendPrev === null) return null;
-            if (w.trendPrev === 0) {
-                if (w.trendCurr > 0) return { pct: 999, arrows: 3, up: true, down: false, same: false };
+            if (w.trendPrev === 0 && w.trendCurr === 0) {
                 return { pct: 0, arrows: 0, up: false, down: false, same: true };
             }
             var pct = w.trendCurr - w.trendPrev;
@@ -3325,8 +3324,12 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     var color = trend.pct > 5 ? "#4f4" : trend.pct > -5 ? "#fc3" : "#f44";
                     var arrows = "";
                     for (var ai = 0; ai < trend.arrows; ai++) arrows += arrowChar + (ai < trend.arrows - 1 ? '<br>' : '');
-                    var sign = trend.up ? "+" : "";
-                    trendHtml = '<span style="color:' + color + '">' + arrows + ' ' + sign + trend.pct.toFixed(1) + '</span>';
+                    if (trend.pct >= 999) {
+                        trendHtml = '<span style="color:' + color + '">' + arrows + ' NEW</span>';
+                    } else {
+                        var sign = trend.up ? "+" : "";
+                        trendHtml = '<span style="color:' + color + '">' + arrows + ' ' + sign + trend.pct.toFixed(1) + '</span>';
+                    }
                 } else if (trend && trend.same) {
                     trendHtml = '<span style="color:#888">—</span>';
                 }
