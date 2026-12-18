@@ -2758,7 +2758,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 var ss = state.seasonStats[p.pid];
                 var sp = state.seasonProjections[p.pid];
                 if (ss && sp && ss.weeks > 0 && sp.total > 0) {
-                    var fairProj = (sp.total / 18) * ss.weeks;
+                    var fairProj = (sp.total / 18) * (parseInt(document.getElementById("weekSel").value) || getWeek());
                     return fairProj > 0 ? (ss.total / fairProj) * 100 : 0;
                 }
                 return 0;
