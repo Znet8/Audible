@@ -1735,38 +1735,38 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             cols.push(cur);
             return cols;
         }
-        async function fetchInjuryData() {
+               async function fetchInjuryData() {
             var curSeason = getSeason();
             var lookup = {};
-            for (var yr = 2024; yr <= curSeason; yr++) {
-                try {
-                    var r = await fetchWithTimeout("https://proxy.cors.dev/https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_" + yr + ".csv", 30000);
-                    if (!r.ok) continue;
-                    var text = await r.text();
-                    var lines = text.split("\n");
-                    if (lines.length < 2) continue;
-                    var headers = parseCSVLine(lines[0]);
-                    var nameIdx = headers.indexOf("full_name");
-                    var statusIdx = headers.indexOf("report_status");
-                    if (nameIdx < 0 || statusIdx < 0) continue;
-                    for (var i = 1; i < lines.length; i++) {
-                        var line = lines[i].trim();
-                        if (!line) continue;
-                        var cols = parseCSVLine(line);
-                        var name = cols[nameIdx];
-                        var status = cols[statusIdx];
-                        if (!name || !status) continue;
-                        var pts = 0;
-                        if (status === "Out") pts = 1;
-                        if (pts > 0) {
-                            if (!lookup[name]) lookup[name] = 0;
-                            lookup[name] += pts;
-                        }
+            var years = [];
+            for (var yr = 2024; yr <= curSeason; yr++) years.push(yr);
+            var injResults = await Promise.all(years.map(function(yr) {
+                return fetchWithTimeout("https://proxy.cors.dev/https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_" + yr + ".csv", 30000).then(function(r) {
+                    if (!r.ok) return null;
+                    return r.text();
+                }).catch(function() { return null; });
+            }));
+            injResults.forEach(function(text) {
+                if (!text) return;
+                var lines = text.split("\n");
+                if (lines.length < 2) return;
+                var headers = parseCSVLine(lines[0]);
+                var nameIdx = headers.indexOf("full_name");
+                var statusIdx = headers.indexOf("report_status");
+                if (nameIdx < 0 || statusIdx < 0) return;
+                for (var i = 1; i < lines.length; i++) {
+                    var line = lines[i].trim();
+                    if (!line) continue;
+                    var cols = parseCSVLine(line);
+                    var name = cols[nameIdx];
+                    var status = cols[statusIdx];
+                    if (!name || !status) continue;
+                    if (status === "Out") {
+                        if (!lookup[name]) lookup[name] = 0;
+                        lookup[name] += 1;
                     }
-                } catch (e) {
-                    continue;
                 }
-            }
+            });
             return lookup;
         }
 
@@ -2615,15 +2615,14 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             } catch (e) {}
             var store = {};
             var weeklyTotals = {};
-            for (var w = 1; w <= 4; w++) {
-                var data = null;
-                try {
-                    var r = await fetchWithTimeout("https://api.sleeper.app/projections/nfl/" + season + "/" + w + "?season_type=regular", 15000);
+            var projResults = await Promise.all([1, 2, 3, 4].map(function(w) {
+                return fetchWithTimeout("https://api.sleeper.app/projections/nfl/" + season + "/" + w + "?season_type=regular", 15000).then(function(r) {
                     if (!r.ok) throw r.status;
-                    data = await r.json();
-                } catch (e) {
-                    continue;
-                }
+                    return r.json();
+                }).catch(function() { return null; });
+            }));
+            projResults.forEach(function(data) {
+                if (!data) return;
                 var arr = Array.isArray(data) ? data : Object.values(data || {});
                 arr.forEach(function(entry) {
                     var pid = entry.player_id;
@@ -2633,7 +2632,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     if (!weeklyTotals[pid]) weeklyTotals[pid] = 0;
                     weeklyTotals[pid] += getProjPts(s);
                 });
-            }
+            });
             Object.keys(weeklyTotals).forEach(function(pid) {
                 var avgPerWeek = weeklyTotals[pid] / 4;
                 store[pid] = {
