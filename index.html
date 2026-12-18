@@ -2792,7 +2792,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             }
             if (col === "inj") {
                 var s = getInjuryScore(p.pid);
-                return s !== null ? s : 999;
+                return s !== null ? s : 0;
             }
             if (col === "adp") {
                 return getAdpSortVal(p.pid);
