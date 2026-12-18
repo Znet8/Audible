@@ -2742,7 +2742,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             }
             if (col === "last") {
                 var w = state.seasonWeekly[p.pid];
-                return w ? w.curr : 0;
+                return (w && w.isCurrent) ? w.curr : -9999;
             }
             if (col === "trend") {
                 var t = getTrend(p.pid);
