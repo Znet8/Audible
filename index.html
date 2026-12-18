@@ -3060,7 +3060,9 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     console.warn("Weather fetch failed for " + t + ":", e);
                 }));
             });
-            await Promise.all(promises);
+            for (var i = 0; i < promises.length; i += 5) {
+                await Promise.all(promises.slice(i, i + 5));
+            }
             return data;
         }
 
