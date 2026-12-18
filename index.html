@@ -1735,7 +1735,12 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             cols.push(cur);
             return cols;
         }
-               async function fetchInjuryData() {
+                       async function fetchInjuryData() {
+            var cacheKey = "ffInjuryData_" + getSeason();
+            try {
+                var cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+                if (cached) return cached;
+            } catch (e) {}
             var curSeason = getSeason();
             var lookup = {};
             var years = [];
@@ -1767,6 +1772,9 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     }
                 }
             });
+            try {
+                localStorage.setItem(cacheKey, JSON.stringify(lookup));
+            } catch (e) {}
             return lookup;
         }
 
