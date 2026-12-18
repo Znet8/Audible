@@ -3156,11 +3156,13 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 return true;
             });
             filtered.sort(function(a, b) {
-                var isA = state.roster.indexOf(a.first + " " + a.last) >= 0;
-                var isB = state.roster.indexOf(b.first + " " + b.last) >= 0;
                 var va = getSortVal(a, state.sortCol);
                 var vb = getSortVal(b, state.sortCol);
                 if (typeof va === "string") return state.sortDir * va.localeCompare(vb);
+                var aMissing = (va === 0 && !state.seasonStats[a.pid]) || (state.sortCol === "last" && !state.seasonWeekly[a.pid]);
+                var bMissing = (vb === 0 && !state.seasonStats[b.pid]) || (state.sortCol === "last" && !state.seasonWeekly[b.pid]);
+                if (aMissing && !bMissing) return 1;
+                if (bMissing && !aMissing) return -1;
                 return state.sortDir * (va - vb);
             });
             var cols = [{
@@ -4660,15 +4662,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
                 var now = Date.now();
                 var threeHrs = 3 * 60 * 60 * 1000;
                 var anyLive = state.games.some(function(g) {
-                    if (now < g.date.getTime() || now > g.date.getTime() + threeHrs) return false;
-                    return state.roster.some(function(name) {
-                        var pid = Object.keys(state.players).find(function(p) {
-                            var pl = state.players[p];
-                            return pl && pl.active && (pl.first_name + " " + pl.last_name) === name;
-                        });
-                        if (!pid) return false;
-                        return state.players[pid].team === g.home || state.players[pid].team === g.away;
-                    });
+                    return now >= g.date.getTime() && now <= g.date.getTime() + threeHrs;
                 });
                 if (!anyLive) return;
                 var cur = await getCurrentWeekAndSeason();
