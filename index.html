@@ -1002,23 +1002,23 @@
     <div id="legendWrap">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:0.5px;font-weight:600">Column Legend</span><button class="btn" style="padding:2px 8px;font-size:10px" onclick="toggleLegend()">▾</button></div>
         <div class="colLegend" id="legendBody">
-            <span><b>Wk Proj</b> = this week's projected pts</span>
-            <span><b>Wx Proj</b> = weather-adjusted projection</span>
-            <span><b>Pts</b> = actual pts scored this week</span>
-            <span><b>Trend</b> = pts diff (last 2 wks vs prior 2 wks) · green >+5 · yellow ±5 · red <-5</span>
-            <span><b>OL</b> = offensive line rank (pos-weighted)</span>
-            <span><b>Avg</b> = actual avg pts/wk this season</span>
-            <span><b>Total</b> = season total pts so far</span>
-            <span><b>vs %</b> = actual pace vs season projection</span>
-            <span><b>S Proj</b> = full season projected total</span>
-            <span><b>Inj</b> = injury prone (wks Out 2024+ + age risk)</span>
-            <span><b>ADP</b> = projected draft slot (round.pick)</span>
-            <span><b>Val</b> = where should've been drafted (actual pts)</span>
-            <span><b>Eff</b> = VORP/wk ÷ salary, adj for injury + age</span>
-            <span><b>FPOE</b> = pts over expected per touch, adj for injury + age</span>
-            <span><b>TD%</b> = TD per touch (RB: opps, WR/TE: targets, QB: games)</span>
-            <span><b>$/Pick</b> = VORP/wk ÷ pick^0.7, adj for injury + age</span>
-            <span><b>Sell?</b> = age + decline signal</span>
+            <span><b>Wk Proj</b> = Points projected for this week</span>
+            <span><b>Wx Proj</b> = Projection adjusted for weather (wind, cold, rain)</span>
+            <span><b>Pts</b> = Points scored last week</span>
+            <span><b>Trend</b> = Scoring change: last 2 wks vs the 2 before. Green = heating up, Red = cooling off</span>
+            <span><b>OL</b> = Offensive line quality (1 = best, 32 = worst). Better line = more QB/RB production</span>
+            <span><b>Avg</b> = Average points per week this season</span>
+            <span><b>Total</b> = Total points scored this season</span>
+            <span><b>vs %</b> = Pacing vs season projection. Above 100% = ahead of schedule, below = behind</span>
+            <span><b>S Proj</b> = Projected total points for the full season</span>
+            <span><b>Inj</b> = Injury risk (0 = healthy, higher = more injury-prone)</span>
+            <span><b>ADP</b> = Projected draft slot. Lower number = drafted earlier (better)</span>
+            <span><b>Val</b> = Where they should've been drafted based on results. Lower = better value</span>
+            <span><b>Eff</b> = Weekly points earned per dollar of salary. Higher = better value</span>
+            <span><b>FPOE</b> = Points above or below expected for their touches. Higher = outperforming</span>
+            <span><b>TD%</b> = Touchdown rate per opportunity. Higher = more efficient scorer</span>
+            <span><b>$/Pick</b> = Weekly value per draft pick. Higher = better value for your slot</span>
+            <span><b>Sell?</b> = Player is aging and declining. SELL = time to trade</span>
         </div>
     </div>
     <div class="tabs" id="tabs"></div>
@@ -1491,8 +1491,16 @@
                 passW = 0.5;
                 runW = 0.5;
             }
-            var score = ol.pass * passW + ol.run * runW;
-            return Math.round(score);
+            var scores = [];
+            Object.keys(OL_RANKS).forEach(function(t) {
+                var o = OL_RANKS[t];
+                scores.push({ team: t, score: o.pass * passW + o.run * runW });
+            });
+            scores.sort(function(a, b) { return a.score - b.score; });
+            for (var i = 0; i < scores.length; i++) {
+                if (scores[i].team === team) return i + 1;
+            }
+            return null;
         }
 
         function getOLColor(rank) {
