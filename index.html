@@ -1004,7 +1004,7 @@
         <div class="colLegend" id="legendBody">
             <span><b>Wk Proj</b> = This week's projected pts</span>
             <span><b>Wx Proj</b> = Proj adjusted for weather</span>
-            <span><b>Pts</b> = Last week's actual pts</span>
+            <span><b>Pts</b> = This week's actual pts</span>
             <span><b>Trend</b> = Last 2 wks vs prior 2. Green = up</span>
             <span><b>OL</b> = Line rank. 1 = best, 32 = worst</span>
             <span><b>Avg</b> = Avg pts/wk this season</span>
@@ -3332,6 +3332,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     var color = trend.pct > 5 ? "#4f4" : trend.pct > -5 ? "#fc3" : "#f44";
                     var arrows = "";
                     for (var ai = 0; ai < trend.arrows; ai++) arrows += arrowChar + (ai < trend.arrows - 1 ? '<br>' : '');
+                    arrows = '<span style="font-size:8px;line-height:1">' + arrows + '</span>';
                     if (trend.pct >= 999) {
                         trendHtml = '<span style="color:' + color + '">' + arrows + ' NEW</span>';
                     } else {
