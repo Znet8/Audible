@@ -2616,14 +2616,17 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             };
         }
         async function fetchSeasonProjections(season) {
-            var cacheKey = "ffSeasonProjTotal_" + season + "_" + state.ppr;
+            var curWk2 = parseInt(document.getElementById("weekSel").value) || getWeek();
+            var cacheKey = "ffSeasonProjTotal_" + season + "_" + state.ppr + "_w" + curWk2;
             try {
                 var cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
                 if (cached && Object.keys(cached).length > 0) return cached;
             } catch (e) {}
             var store = {};
             var weeklyTotals = {};
-            var projResults = await Promise.all([1, 2, 3, 4].map(function(w) {
+            var curWk = parseInt(document.getElementById("weekSel").value) || getWeek();
+            var projWeeks = [Math.max(1, curWk - 3), Math.max(1, curWk - 2), Math.max(1, curWk - 1), curWk];
+            var projResults = await Promise.all(projWeeks.map(function(w) {
                 return fetchWithTimeout("https://api.sleeper.app/projections/nfl/" + season + "/" + w + "?season_type=regular", 15000).then(function(r) {
                     if (!r.ok) throw r.status;
                     return r.json();
@@ -2766,7 +2769,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 var ss = state.seasonStats[p.pid];
                 var sp = state.seasonProjections[p.pid];
                 if (ss && sp && ss.weeks > 0 && sp.total > 0) {
-                    var fairProj = (sp.total / 18) * ss.weeks;
+                    var fairProj = (sp.total / 18) * (parseInt(document.getElementById("weekSel").value) || getWeek());
                     return fairProj > 0 ? (ss.total / fairProj) * 100 : 0;
                 }
                 return 0;
@@ -3554,7 +3557,8 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 if (ss.fum_lost > 0) h += '<div class="pmRow"><span class="pmLabel">Fumbles Lost</span><span class="pmVal" style="color:#f44">' + ss.fum_lost + '</span></div>';
             }
             if (seasonTotal > 0 && seasonProj > 0 && seasonWeeks > 0) {
-                var fairProj = (seasonProj / 18) * seasonWeeks;
+                var curWk = parseInt(document.getElementById("weekSel").value) || getWeek();
+                var fairProj = (seasonProj / 18) * curWk;
                 var pct = Math.round((seasonTotal / fairProj) * 100);
                 if (pct > 100) {
                     h += '<div class="pmRow"><span class="pmLabel">vs Projection</span><span class="pmVal" style="color:#4f4">▲ ' + pct + '%</span></div>';
