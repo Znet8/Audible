@@ -2917,7 +2917,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     }
                 });
                 state.adpData = results[2];
-                fetchInjuryData().then(function(d) { state.injuryData = d; renderTable(); });
+                state.injuryData = await fetchInjuryData();
                 var adpArr = Object.keys(state.adpData).filter(function(pid) { return state.players[pid]; }).map(function(pid) {
                     return {
                         pid: pid,
