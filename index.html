@@ -1573,7 +1573,6 @@
             score: JSON.parse(localStorage.getItem("ffScore") || "null") || Object.assign({}, DEFAULT_SCORE),
             weatherData: {},
             games: [],
-            mineOnly: false,
             sortCol: "proj",
             sortDir: -1,
             loaded: false,
@@ -2704,11 +2703,6 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             }
         }
 
-        function toggleMine() {
-            state.mineOnly = !state.mineOnly;
-            document.getElementById("mineBtn").classList.toggle("active", state.mineOnly);
-            renderTable();
-        }
 
         function sortCol(col) {
             if (state.sortCol === col) {
@@ -3156,7 +3150,6 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             });
             var filtered = playerArr.filter(function(p) {
                 var name = (p.first + " " + p.last).toLowerCase();
-                if (state.mineOnly && state.roster.indexOf(p.first + " " + p.last) < 0) return false;
                 if (state.tab !== "All") {
                     var fp = p.fp || [];
                     if (state.tab === "D/ST") {
