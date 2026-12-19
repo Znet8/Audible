@@ -2458,6 +2458,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     });
                 }
             });
+            Object.keys(store).forEach(function(pid) { store[pid].weeks = weeks; });
             return store;
         }
         async function fetchCurrentSeasonStats(season, currentWeek) {
@@ -2538,6 +2539,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     addStat(store, pid, s, d.team);
                 });
             }
+            Object.keys(store).forEach(function(pid) { store[pid].weeks = currentWeek; });
             return store;
         }
         async function fetchRecentWeeks(season, week) {
