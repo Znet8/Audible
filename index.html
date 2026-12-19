@@ -3884,6 +3884,8 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
                 function showRosterView() {
             document.getElementById("rosterBtn").classList.add("active");
             document.getElementById("playersBtn").classList.remove("active");
+            document.getElementById("tabs").style.display = "none";
+            document.querySelector("#search").parentElement.style.display = "none";
             syncRosterFlat();
             renderRosterList();
         }
@@ -3891,6 +3893,8 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
         function showPlayersView() {
             document.getElementById("playersBtn").classList.add("active");
             document.getElementById("rosterBtn").classList.remove("active");
+            document.getElementById("tabs").style.display = "";
+            document.querySelector("#search").parentElement.style.display = "";
             renderTable();
         }
 
