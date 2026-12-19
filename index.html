@@ -3975,7 +3975,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
             }
             saveRosterSlots();
             renderRosterList();
-            renderTable();
+            if (!document.getElementById("rosterBtn").classList.contains("active")) renderTable();
             renderMyGames();
         }
 
@@ -3986,7 +3986,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
             }
             saveRosterSlots();
             renderRosterList();
-            renderTable();
+            if (!document.getElementById("rosterBtn").classList.contains("active")) renderTable();
             renderMyGames();
         }
 
@@ -4252,7 +4252,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
             state.rosterSlots[swapSlot][swapIdx] = name;
             saveRosterSlots();
             renderRosterList();
-            renderTable();
+            if (!document.getElementById("rosterBtn").classList.contains("active")) renderTable();
             renderMyGames();
         }
 
@@ -4451,7 +4451,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
             state.rosterSlots.bench[benchIdx] = swapName;
             saveRosterSlots();
             renderRosterList();
-            renderTable();
+            if (!document.getElementById("rosterBtn").classList.contains("active")) renderTable();
             renderMyGames();
         }
 
@@ -4532,7 +4532,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
             state.rosterSlots[swapSlot][swapIdx] = name;
             saveRosterSlots();
             renderRosterList();
-            renderTable();
+            if (!document.getElementById("rosterBtn").classList.contains("active")) renderTable();
             renderMyGames();
         }
 
