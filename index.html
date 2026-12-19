@@ -3788,7 +3788,7 @@ document.getElementById("wildcardWrap").style.display = state.superflex === "yes
         }
 
         function saveSettings() {
-            var onlyDisplay = state.ppr === parseFloat(document.getElementById("pprSelect").value) && state.superflex === document.getElementById("flexSelect").value && state.dynasty === document.getElementById("dynastyMode").checked && state.rookieFlag === document.getElementById("rookieFlag").checked && state.multiTrend === document.getElementById("multiTrend").checked && state.sellSignal === document.getElementById("sellSignal").checked && state.legendVisible === document.getElementById("legendVisible").checked && state.lineupQB === parseInt(document.getElementById("lineupQB").value) && state.lineupRB === parseInt(document.getElementById("lineupRB").value) && state.lineupWR === parseInt(document.getElementById("lineupWR").value) && state.lineupTE === parseInt(document.getElementById("lineupTE").value) && state.lineupFlex === parseInt(document.getElementById("lineupFlex").value) && state.lineupDst === parseInt(document.getElementById("lineupDst").value) && state.lineupK === parseInt(document.getElementById("lineupK").value) && state.rosterSize === parseInt(document.getElementById("rosterSize").value) && state.irSize === parseInt(document.getElementById("irSize").value);
+            var onlyDisplay = state.ppr === parseFloat(document.getElementById("pprSelect").value) && state.superflex === document.getElementById("flexSelect").value && state.dynasty === document.getElementById("dynastyMode").checked && state.salaryEnabled === document.getElementById("salaryEnabled").checked && state.salaryCap === (parseFloat(document.getElementById("salaryCap").value) || 200) && state.leagueSize === parseInt(document.getElementById("leagueSize").value) && state.superflexCount === (parseInt(document.getElementById("lineupWildcard").value) || 1) && state.rookieFlag === document.getElementById("rookieFlag").checked && state.multiTrend === document.getElementById("multiTrend").checked && state.sellSignal === document.getElementById("sellSignal").checked && state.legendVisible === document.getElementById("legendVisible").checked && state.lineupQB === parseInt(document.getElementById("lineupQB").value) && state.lineupRB === parseInt(document.getElementById("lineupRB").value) && state.lineupWR === parseInt(document.getElementById("lineupWR").value) && state.lineupTE === parseInt(document.getElementById("lineupTE").value) && state.lineupFlex === parseInt(document.getElementById("lineupFlex").value) && state.lineupDst === parseInt(document.getElementById("lineupDst").value) && state.lineupK === parseInt(document.getElementById("lineupK").value) && state.rosterSize === parseInt(document.getElementById("rosterSize").value) && state.irSize === parseInt(document.getElementById("irSize").value);
             state.ppr = parseFloat(document.getElementById("pprSelect").value);
             state.superflex = document.getElementById("flexSelect").value;
 document.getElementById("wildcardWrap").style.display = state.superflex === "yes" ? "block" : "none";
@@ -4011,29 +4011,6 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
             if (!pid) return false;
             var st = state.players[pid].injury_status || "";
             return st === "Out";
-        }
-
-        function renderRosterList_OLD() {
-            var h = "";
-            if (state.dynasty) {
-                var totalSalary = 0;
-                state.roster.forEach(function(name) {
-                    var pd = state.playerData[name];
-                    if (pd && pd.salary) totalSalary += pd.salary;
-                });
-                var cap = state.salaryCap;
-                var pct = Math.min(100, (totalSalary / cap) * 100);
-                var barColor = pct < 80 ? "#4a4" : pct < 100 ? "#fa0" : "#f44";
-                var remaining = cap - totalSalary;
-                h += '<div class="capBarWrap"><div class="capBarOuter"><div class="capBarInner" style="width:' + pct + '%;background:' + barColor + '"></div></div><div class="capBarText">$' + totalSalary.toFixed(0) + ' / $' + cap.toFixed(0) + ' · $' + remaining.toFixed(0) + ' remaining</div></div>';
-            }
-            state.roster.forEach(function(name, i) {
-                var pd = state.playerData[name] || {};
-                var salaryVal = pd.salary || "";
-                var pickVal = pd.pick || "";
-                h += '<div class="rosterItem"><span>' + name + '</span><div class="rosterDataInputs"><label>SAL</label><input type="number" step="1" min="0" value="' + salaryVal + '" onchange="savePlayerData(\'' + name.replace(/'/g, "\\'") + '\',\'salary\',this.value)"><label>PICK</label><input type="number" step="1" min="0" value="' + pickVal + '" onchange="savePlayerData(\'' + name.replace(/'/g, "\\'") + '\',\'pick\',this.value)"></div><button onclick="removeRoster(' + i + ')">×</button></div>';
-            });
-            document.getElementById("rosterList").innerHTML = h || '<div style="color:#889;font-size:13px">No players added. Type a name above.</div>';
         }
 
         function renderRosterList() {
@@ -4603,42 +4580,6 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
             localStorage.setItem("ffPlayerData", JSON.stringify(state.playerData));
             renderTable();
             if (state.dynasty) renderRosterList();
-        }
-
-        function addRoster_OLD(name) {
-            if (state.roster.indexOf(name) < 0) {
-                state.roster.push(name);
-                localStorage.setItem("ffRoster", JSON.stringify(state.roster));
-                renderRosterList();
-                renderTable();
-                renderMyGames();
-            }
-            document.getElementById("rosterInput").value = "";
-            document.getElementById("rosterSuggest").innerHTML = "";
-        }
-
-        function rosterAutocomplete() {
-            var v = document.getElementById("rosterInput").value.toLowerCase();
-            if (v.length < 2) {
-                document.getElementById("rosterSuggest").innerHTML = "";
-                return;
-            }
-            var matches = Object.keys(state.players).filter(function(pid) {
-                if (!state.players[pid].active || !state.players[pid].team) return false;
-                var fp = state.players[pid].fantasy_positions || [];
-                if (!fp.some(function(f) {
-                        return VALID_FP.indexOf(f) >= 0;
-                    })) return false;
-                return (state.players[pid].first_name + " " + state.players[pid].last_name).toLowerCase().indexOf(v) >= 0;
-            }).slice(0, 5).map(function(pid) {
-                var p = state.players[pid];
-                return p.first_name + " " + p.last_name;
-            });
-            var h = "";
-            matches.forEach(function(name) {
-                h += '<div style="padding:4px 0;cursor:pointer" onclick="addRoster(\'' + name.replace(/'/g, "\\'") + '\')">' + name + '</div>';
-            });
-            document.getElementById("rosterSuggest").innerHTML = h;
         }
 
         function toggleLegend() {
