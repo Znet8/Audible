@@ -3348,7 +3348,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 if (seasonTotal > 0 && seasonProj > 0 && seasonWeeks > 0) {
                     var fairProj = (seasonProj / sp.weeks) * seasonWeeks;
                     var pct = Math.round((seasonTotal / fairProj) * 100);
-                    var seasonEstimate = (seasonTotal / seasonWeeks) * 18;
+                    var seasonEstimate = seasonProj * (seasonTotal / fairProj);
                     var pctColor = pct > 100 ? "#4f4" : pct < 100 ? "#f44" : "#888";
                     var pctArrow = pct > 100 ? "▲" : pct < 100 ? "▼" : "–";
                     vsHtml = '<span style="color:#fc3;font-weight:600">' + seasonEstimate.toFixed(0) + '</span><br><span style="color:' + pctColor + ';font-size:11px">' + pctArrow + pct + '%</span>';
