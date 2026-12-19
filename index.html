@@ -3278,7 +3278,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             h += '</tr>';
             filtered.forEach(function(p, idx) {
                 var name = p.first + " " + p.last;
-                h += '<tr class="' + (isMine ? "myPlayer" : "") + '">'
+                var isMine = state.roster.indexOf(name) >= 0;
                 var proj = getProjPts(state.projections[p.pid]);
                 var sp = state.seasonProjections[p.pid];
                 var seasonProj = sp ? sp.total : 0;
@@ -4234,7 +4234,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
                 h += '<div style="padding:4px 0;cursor:pointer;font-size:13px" onclick="doSwapStarter(\'' + name.replace(/'/g, "\\'") + '\',' + slot + ',' + idx + ',\'' + vs.slot + '\',' + vs.idx + ',\'' + vs.name.replace(/'/g, "\\'") + '\')">' + vs.name + ' <span style="color:#888;font-size:11px">(' + vs.slot.toUpperCase() + ' ' + (vs.idx + 1) + ')</span></div>';
             });
             h += '<button class="btn" style="padding:2px 8px;font-size:10px;margin-top:4px" onclick="renderRosterList()">Cancel</button></div>';
-            var el = document.getElementById("rosterSlots");
+            var el = document.getElementById("tableWrap");
             var existing = el.querySelector("[data-slotsearch]");
             if (existing) existing.remove();
             var slotEl = document.getElementById("slot_" + slot + "_" + idx);
@@ -4257,7 +4257,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
         }
 
         function slotSearch(slot, idx) {
-            var el = document.getElementById("rosterSlots");
+            var el = document.getElementById("tableWrap");
             var existing = el.querySelector("[data-slotsearch]");
             if (existing) existing.remove();
             var valid = getSlotPos(slot);
@@ -4428,7 +4428,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
                 h += '<div style="padding:4px 0;cursor:pointer;font-size:13px" onclick="doPromoteSwap(\'' + name.replace(/'/g, "\\'") + '\',' + benchIdx + ',\'' + vs.slot + '\',' + vs.idx + ',\'' + vs.name.replace(/'/g, "\\'") + '\')">' + vs.name + ' <span style="color:#888;font-size:11px">(' + vs.slot.toUpperCase() + ' ' + (vs.idx + 1) + ')</span></div>';
             });
             h += '<button class="btn" style="padding:2px 8px;font-size:10px;margin-top:4px" onclick="renderRosterList()">Cancel</button></div>';
-            var el = document.getElementById("rosterSlots");
+            var el = document.getElementById("tableWrap");
             var existing = el.querySelector("[data-slotsearch]");
             if (existing) existing.remove();
             var slotEl = document.getElementById("slot_bench_" + benchIdx);
@@ -4511,7 +4511,7 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
                 h += '<div style="padding:4px 0;cursor:pointer;font-size:13px" onclick="doSwapIR(\'' + name.replace(/'/g, "\\'") + '\',\'' + vs.slot + '\',' + vs.idx + ',\'' + vs.name.replace(/'/g, "\\'") + '\')">' + vs.name + ' <span style="color:#888;font-size:11px">(' + vs.slot.toUpperCase() + ' ' + (vs.idx + 1) + ')</span></div>';
             });
             h += '<button class="btn" style="padding:2px 8px;font-size:10px;margin-top:4px" onclick="renderRosterList()">Cancel</button></div>';
-            var el = document.getElementById("rosterSlots");
+            var el = document.getElementById("tableWrap");
             var existing = el.querySelector("[data-slotsearch]");
             if (existing) existing.remove();
             var slotEl = document.getElementById("slot_ir_0");
