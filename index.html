@@ -4161,17 +4161,19 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
                 renderRosterList();
                 return;
             }
-            if (!name) { slotSearch(slot, idx); return; }
             var dests = getRosterDestinations(sel.name);
             var valid = dests.some(function(d) { return d.slot === slot && d.idx === idx; });
             if (!valid) {
-                state.selectedRoster = { name: name, slot: slot, idx: idx };
+                if (name) {
+                    state.selectedRoster = { name: name, slot: slot, idx: idx };
+                } else {
+                    state.selectedRoster = null;
+                }
                 renderRosterList();
                 return;
             }
             var occupant = rs[slot][idx];
-            rs[sel.slot][sel.idx] = occupant || null;
-            if (rs[sel.slot][sel.idx] === null) rs[sel.slot][sel.idx] = undefined;
+            rs[sel.slot][sel.idx] = occupant || undefined;
             rs[slot][idx] = sel.name;
             state.selectedRoster = null;
             saveRosterSlots();
