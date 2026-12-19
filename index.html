@@ -2774,7 +2774,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 var ss = state.seasonStats[p.pid];
                 var sp = state.seasonProjections[p.pid];
                 if (ss && sp && ss.weeks > 0 && sp.total > 0) {
-                    var fairProj = (sp.total / sp.weeks) * ss.weeks;
+                    var fairProj = (sp.total / weeksInSeason(getSeason())) * ss.weeks;
                     return fairProj > 0 ? (ss.total / fairProj) * 100 : 0;
                 }
                 return 0;
@@ -3346,7 +3346,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 }
                 var vsHtml = "–";
                 if (seasonTotal > 0 && seasonProj > 0 && seasonWeeks > 0) {
-                    var fairProj = (seasonProj / sp.weeks) * seasonWeeks;
+                    var fairProj = (seasonProj / weeksInSeason(getSeason())) * seasonWeeks;
                     var pct = Math.round((seasonTotal / fairProj) * 100);
                     var seasonEstimate = seasonProj * (seasonTotal / fairProj);
                     var pctColor = pct > 100 ? "#4f4" : pct < 100 ? "#f44" : "#888";
@@ -3564,7 +3564,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                 if (ss.fum_lost > 0) h += '<div class="pmRow"><span class="pmLabel">Fumbles Lost</span><span class="pmVal" style="color:#f44">' + ss.fum_lost + '</span></div>';
             }
             if (seasonTotal > 0 && seasonProj > 0 && seasonWeeks > 0) {
-                var fairProj = (seasonProj / sp.weeks) * seasonWeeks;
+                var fairProj = (seasonProj / weeksInSeason(getSeason())) * seasonWeeks;
                 var pct = Math.round((seasonTotal / fairProj) * 100);
                 if (pct > 100) {
                     h += '<div class="pmRow"><span class="pmLabel">vs Projection</span><span class="pmVal" style="color:#4f4">▲ ' + pct + '%</span></div>';
