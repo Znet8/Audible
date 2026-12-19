@@ -2633,6 +2633,7 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             } catch (e) {}
             var store = {};
             var weeklyTotals = {};
+            var playerWeekCounts = {};
             var projWeeks = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
             var projResults = await Promise.all(projWeeks.map(function(w) {
                 return fetchWithTimeout("https://api.sleeper.app/projections/nfl/" + season + "/" + w + "?season_type=regular", 15000).then(function(r) {
@@ -2650,17 +2651,16 @@ salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
                     if (!s.pts_ppr && !s.pts_std && !s.pts_half_ppr && !s.pass_yd && !s.rush_yd && !s.rec_yd) return;
                     if (!weeklyTotals[pid]) weeklyTotals[pid] = 0;
                     weeklyTotals[pid] += getProjPts(s);
+                    if (!playerWeekCounts[pid]) playerWeekCounts[pid] = 0;
+                    playerWeekCounts[pid]++;
                 });
             });
-            var validWeeks = projResults.filter(function(d) { return d !== null; }).length;
-            if (validWeeks > 0) {
-                Object.keys(weeklyTotals).forEach(function(pid) {
-                    store[pid] = {
-                        total: weeklyTotals[pid],
-                        weeks: validWeeks
-                    };
-                });
-            }
+            Object.keys(weeklyTotals).forEach(function(pid) {
+                store[pid] = {
+                    total: weeklyTotals[pid],
+                    weeks: playerWeekCounts[pid]
+                };
+            });
             try {
                 localStorage.setItem(cacheKey, JSON.stringify(store));
             } catch (e) {}
