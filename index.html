@@ -1581,6 +1581,7 @@
             teamDefRank: {},
             teamPassDefRank: {},
             modalPid: null,
+            selectedRoster: null,
             dynasty: localStorage.getItem("ffDynasty") === "1",
 salaryEnabled: localStorage.getItem("ffSalaryEnabled") === "1",
             leagueStartYear: parseInt(localStorage.getItem("ffLeagueStartYear") || "2024"),
@@ -4006,8 +4007,14 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
             return st === "Out";
         }
 
-        function renderRosterList() {
+                function renderRosterList() {
             var h = "";
+            var sel = state.selectedRoster;
+            var validDests = {};
+            if (sel) {
+                var dests = getRosterDestinations(sel.name);
+                dests.forEach(function(d) { validDests[d.slot + "_" + d.idx] = true; });
+            }
             if (state.dynasty) {
                 var totalSalary = 0;
                 state.roster.forEach(function(name) {
@@ -4065,11 +4072,16 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
                 for (var i = 0; i < sd.count; i++) {
                     var name = rs[sd.key][i] || "";
                     var posLabel = sd.label + " " + (i + 1);
+                    var slotId = sd.key + "_" + i;
+                    var isSel = sel && sel.slot === sd.key && sel.idx === i;
+                    var isDest = validDests[slotId];
+                    var rowStyle = "cursor:pointer;padding:8px 6px;margin:2px 0;border-radius:6px;border:2px solid transparent;";
+                    if (isSel) rowStyle += "border-color:#00e5ff;background:rgba(0,229,255,0.08);box-shadow:0 0 10px rgba(0,229,255,0.2);";
+                    else if (isDest) rowStyle += "border-color:rgba(0,229,255,0.4);border-style:dashed;background:rgba(0,229,255,0.03);";
                     if (name) {
-                        var benchBtn = canBench(name) ? '<button onclick="slotRemove(\'' + sd.key + '\',' + i + ')" style="background:rgba(138,180,200,0.08);border:1px solid #8ab4c8;border-radius:4px;color:#8ab4c8;font-size:14px;cursor:pointer;padding:6px 12px;margin-right:8px">Bench</button>' : '<button style="background:rgba(255,255,255,0.03);border:1px solid #444;border-radius:4px;color:#555;font-size:12px;cursor:default;padding:4px 10px;margin-right:8px">Bench</button>';
-                        h += '<div class="rosterItem" id="slot_' + sd.key + '_' + i + '"><span>' + posLabel + ': <b style="cursor:pointer" onclick="openPlayerByName(\'' + name.replace(/'/g, "\\'") + '\')">' + name + '</b>' + injStatusHtml(name) + ' <span style="color:#888;font-size:11px">' + displayPos(getPlayerPos(name)) + '</span></span><span>' + benchBtn + '<button onclick="confirmRelease(\'' + name.replace(/'/g, "\\'") + '\')" style="background:rgba(255,68,68,0.08);border:1px solid #f44;border-radius:4px;color:#f44;font-size:14px;cursor:pointer;padding:6px 12px;margin-right:8px">Release</button>' + (canGoToIR(name) ? '<button onclick="movePlayerToIR(\'' + name.replace(/'/g, "\\'") + '\')" style="background:rgba(255,170,0,0.08);border:1px solid #fa0;border-radius:4px;color:#fa0;font-size:14px;cursor:pointer;padding:6px 12px">IR</button>' : '') + '</span></div>';
+                        h += '<div class="rosterItem" id="slot_' + slotId + '" style="display:block;' + rowStyle + '" onclick="rosterRowClick(\'' + sd.key + '\',' + i + ')"><span>' + posLabel + ': <b style="cursor:pointer">' + name + '</b>' + injStatusHtml(name) + ' <span style="color:#888;font-size:13px">' + displayPos(getPlayerPos(name)) + '</span></span><span style="margin-left:auto;display:flex;gap:4px"><button onclick="event.stopPropagation();confirmRelease(\'' + name.replace(/'/g, "\\'") + '\')" style="background:rgba(255,68,68,0.08);border:1px solid #f44;border-radius:4px;color:#f44;font-size:14px;cursor:pointer;padding:4px 10px">✕</button>' + (canGoToIR(name) ? '<button onclick="event.stopPropagation();movePlayerToIR(\'' + name.replace(/'/g, "\\'") + '\')" style="background:rgba(255,170,0,0.08);border:1px solid #fa0;border-radius:4px;color:#fa0;font-size:14px;cursor:pointer;padding:4px 10px">IR</button>' : '') + '</span></div>';
                     } else {
-                        h += '<div class="rosterItem" id="slot_' + sd.key + '_' + i + '"><span style="color:#99a">' + posLabel + ':</span><button class="btn" style="padding:2px 8px;font-size:13px" onclick="slotSearch(\'' + sd.key + '\',' + i + ')">+ Add</button></div>';
+                        h += '<div class="rosterItem" id="slot_' + slotId + '" style="display:block;' + rowStyle + '" onclick="rosterRowClick(\'' + sd.key + '\',' + i + ')"><span style="color:#99a">' + posLabel + ':</span><button class="btn" style="padding:4px 12px;font-size:13px" onclick="event.stopPropagation();slotSearch(\'' + sd.key + '\',' + i + ')">+ Add</button></div>';
                     }
                 }
             });
@@ -4077,26 +4089,94 @@ localStorage.setItem("ffSalaryEnabled", state.salaryEnabled ? "1" : "0");
             h += '<div style="font-size:13px;color:#00e5ff;text-transform:uppercase;letter-spacing:0.5px;margin:12px 0 6px;font-weight:700">Bench (' + rs.bench.length + '/' + benchSize + ')</div>';
             for (var b = 0; b < benchSize; b++) {
                 var bn = rs.bench[b] || "";
+                var bId = "bench_" + b;
+                var bSel = sel && sel.slot === "bench" && sel.idx === b;
+                var bDest = validDests[bId];
+                var bStyle = "cursor:pointer;padding:8px 6px;margin:2px 0;border-radius:6px;border:2px solid transparent;";
+                if (bSel) bStyle += "border-color:#00e5ff;background:rgba(0,229,255,0.08);box-shadow:0 0 10px rgba(0,229,255,0.2);";
+                else if (bDest) bStyle += "border-color:rgba(0,229,255,0.4);border-style:dashed;background:rgba(0,229,255,0.03);";
                 if (bn) {
-                    var startBtn = canPromote(bn) ? '<button onclick="promoteBench(\'' + bn.replace(/'/g, "\\'") + '\',' + b + ')" style="background:rgba(68,255,68,0.08);border:1px solid #4f4;border-radius:4px;color:#4f4;font-size:14px;cursor:pointer;padding:6px 12px;margin-right:8px">→ Start</button>' : '<button style="background:rgba(255,255,255,0.03);border:1px solid #444;border-radius:4px;color:#555;font-size:12px;cursor:default;padding:4px 10px;margin-right:8px">→ Start</button>';
-                    h += '<div class="rosterItem" id="slot_bench_' + b + '"><span><b style="cursor:pointer" onclick="openPlayerByName(\'' + bn.replace(/'/g, "\\'") + '\')">' + bn + '</b>' + injStatusHtml(bn) + ' <span style="color:#888;font-size:11px">' + displayPos(getPlayerPos(bn)) + '</span></span><span>' + startBtn + '<button onclick="confirmRelease(\'' + bn.replace(/'/g, "\\'") + '\')" style="background:rgba(255,68,68,0.08);border:1px solid #f44;border-radius:4px;color:#f44;font-size:14px;cursor:pointer;padding:6px 12px;margin-right:8px">Release</button>' + (canGoToIR(bn) ? '<button onclick="movePlayerToIR(\'' + bn.replace(/'/g, "\\'") + '\')" style="background:rgba(255,170,0,0.08);border:1px solid #fa0;border-radius:4px;color:#fa0;font-size:14px;cursor:pointer;padding:6px 12px">IR</button>' : '') + '</span></div>';
+                    h += '<div class="rosterItem" id="slot_' + bId + '" style="display:block;' + bStyle + '" onclick="rosterRowClick(\'bench\',' + b + ')"><span><b style="cursor:pointer">' + bn + '</b>' + injStatusHtml(bn) + ' <span style="color:#888;font-size:13px">' + displayPos(getPlayerPos(bn)) + '</span></span><span style="margin-left:auto;display:flex;gap:4px"><button onclick="event.stopPropagation();confirmRelease(\'' + bn.replace(/'/g, "\\'") + '\')" style="background:rgba(255,68,68,0.08);border:1px solid #f44;border-radius:4px;color:#f44;font-size:14px;cursor:pointer;padding:4px 10px">✕</button>' + (canGoToIR(bn) ? '<button onclick="event.stopPropagation();movePlayerToIR(\'' + bn.replace(/'/g, "\\'") + '\')" style="background:rgba(255,170,0,0.08);border:1px solid #fa0;border-radius:4px;color:#fa0;font-size:14px;cursor:pointer;padding:4px 10px">IR</button>' : '') + '</span></div>';
                 } else {
-                    h += '<div class="rosterItem" id="slot_bench_' + b + '"><span style="color:#99a">Bench ' + (b + 1) + ':</span><button class="btn" style="padding:2px 8px;font-size:13px" onclick="slotSearch(\'bench\',' + b + ')">+ Add</button></div>';
+                    h += '<div class="rosterItem" id="slot_' + bId + '" style="display:block;' + bStyle + '" onclick="rosterRowClick(\'bench\',' + b + ')"><span style="color:#99a">Bench ' + (b + 1) + ':</span><button class="btn" style="padding:4px 12px;font-size:13px" onclick="event.stopPropagation();slotSearch(\'bench\',' + b + ')">+ Add</button></div>';
                 }
             }
             h += '<div style="font-size:13px;color:#00e5ff;text-transform:uppercase;letter-spacing:0.5px;margin:12px 0 6px;font-weight:700">Injured Reserve (' + rs.ir.length + '/' + state.irSize + ')</div>';
             for (var ir = 0; ir < state.irSize; ir++) {
                 var irn = rs.ir[ir] || "";
+                var irId = "ir_" + ir;
+                var irSel = sel && sel.slot === "ir" && sel.idx === ir;
+                var irDest = validDests[irId];
+                var irStyle = "cursor:pointer;padding:8px 6px;margin:2px 0;border-radius:6px;border:2px solid transparent;";
+                if (irSel) irStyle += "border-color:#00e5ff;background:rgba(0,229,255,0.08);box-shadow:0 0 10px rgba(0,229,255,0.2);";
+                else if (irDest) irStyle += "border-color:rgba(0,229,255,0.4);border-style:dashed;background:rgba(0,229,255,0.03);";
                 if (irn) {
-                    var actBtn = canActivate(irn) ? '<button onclick="activateFromIR(\'' + irn.replace(/'/g, "\\'") + '\')" style="background:rgba(68,255,68,0.08);border:1px solid #4f4;border-radius:4px;color:#4f4;font-size:14px;cursor:pointer;padding:6px 12px;margin-right:8px">Activate</button>' : '<button style="background:rgba(255,255,255,0.03);border:1px solid #444;border-radius:4px;color:#555;font-size:12px;cursor:default;padding:4px 10px;margin-right:8px">Activate</button>';
-                    h += '<div class="rosterItem" id="slot_ir_' + ir + '"><span style="color:#fa0"><b style="cursor:pointer" onclick="openPlayerByName(\'' + irn.replace(/'/g, "\\'") + '\')">' + irn + '</b>' + injStatusHtml(irn) + ' <span style="font-size:11px">' + displayPos(getPlayerPos(irn)) + '</span></span><span>' + actBtn + '<button onclick="confirmRelease(\'' + irn.replace(/'/g, "\\'") + '\')" style="background:rgba(255,68,68,0.08);border:1px solid #f44;border-radius:4px;color:#f44;font-size:14px;cursor:pointer;padding:6px 12px">Release</button></span></div>';
+                    h += '<div class="rosterItem" id="slot_' + irId + '" style="display:block;' + irStyle + '" onclick="rosterRowClick(\'ir\',' + ir + ')"><span style="color:#fa0"><b style="cursor:pointer">' + irn + '</b>' + injStatusHtml(irn) + ' <span style="font-size:13px">' + displayPos(getPlayerPos(irn)) + '</span></span><span style="margin-left:auto;display:flex;gap:4px"><button onclick="event.stopPropagation();confirmRelease(\'' + irn.replace(/'/g, "\\'") + '\')" style="background:rgba(255,68,68,0.08);border:1px solid #f44;border-radius:4px;color:#f44;font-size:14px;cursor:pointer;padding:4px 10px">✕</button></span></div>';
                 } else {
-                    h += '<div class="rosterItem" id="slot_ir_' + ir + '"><span style="color:#99a">IR ' + (ir + 1) + ':</span><span style="color:#889;font-size:11px">Use "IR" button on bench player</span></div>';
+                    h += '<div class="rosterItem" id="slot_' + irId + '" style="display:block;' + irStyle + '"><span style="color:#99a">IR ' + (ir + 1) + ':</span><span style="color:#889;font-size:13px">Use "IR" button</span></div>';
                 }
+            }
+            if (sel) {
+                h += '<div style="font-size:12px;color:#00e5ff;text-align:center;margin-top:10px;padding:6px;background:rgba(0,229,255,0.05);border-radius:4px">Tap a highlighted slot to move · Tap again to cancel</div>';
             }
             var tn = localStorage.getItem("ffTeamName") || "";
             h = '<div style="font-size:17px;font-weight:600;color:#00e5ff;margin-bottom:12px">' + (tn ? tn : "My Roster") + '</div>' + h;
             document.getElementById("tableWrap").innerHTML = h;
+        }
+
+                function getRosterDestinations(name) {
+            var pos = getPlayerPos(name);
+            var rs = state.rosterSlots;
+            var dests = [];
+            var starterKeys = ["qb", "rb", "wr", "te", "flex", "flex2", "dst", "k"];
+            starterKeys.forEach(function(k) {
+                var count = k === "qb" ? state.lineupQB : k === "rb" ? state.lineupRB : k === "wr" ? state.lineupWR : k === "te" ? state.lineupTE : k === "flex" ? state.lineupFlex : k === "flex2" ? state.superflexCount : k === "dst" ? state.lineupDst : state.lineupK;
+                for (var i = 0; i < count; i++) {
+                    var occupant = rs[k][i];
+                    if (occupant === name) continue;
+                    if (getSlotPos(k).indexOf(pos) >= 0) {
+                        dests.push({ slot: k, idx: i, label: k.toUpperCase() + " " + (i + 1) });
+                    }
+                }
+            });
+            var benchSize = getBenchSize();
+            for (var b = 0; b < benchSize; b++) {
+                if (rs.bench[b] !== name) dests.push({ slot: "bench", idx: b, label: "Bench " + (b + 1) });
+            }
+            return dests;
+        }
+
+        function rosterRowClick(slot, idx) {
+            var rs = state.rosterSlots;
+            var name = rs[slot] ? rs[slot][idx] : "";
+            var sel = state.selectedRoster;
+            if (!sel) {
+                if (!name) { slotSearch(slot, idx); return; }
+                state.selectedRoster = { name: name, slot: slot, idx: idx };
+                renderRosterList();
+                return;
+            }
+            if (sel.slot === slot && sel.idx === idx) {
+                state.selectedRoster = null;
+                renderRosterList();
+                return;
+            }
+            if (!name) { slotSearch(slot, idx); return; }
+            var dests = getRosterDestinations(sel.name);
+            var valid = dests.some(function(d) { return d.slot === slot && d.idx === idx; });
+            if (!valid) {
+                state.selectedRoster = { name: name, slot: slot, idx: idx };
+                renderRosterList();
+                return;
+            }
+            var occupant = rs[slot][idx];
+            rs[sel.slot][sel.idx] = occupant || null;
+            if (rs[sel.slot][sel.idx] === null) rs[sel.slot][sel.idx] = undefined;
+            rs[slot][idx] = sel.name;
+            state.selectedRoster = null;
+            saveRosterSlots();
+            renderRosterList();
+            renderMyGames();
         }
 
         function canBench(name) {
